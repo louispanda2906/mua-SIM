@@ -1,0 +1,3545 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prototype Chọn Gói Cước — Mua SIM & eSIM (CX/UI/UX Nâng Cấp)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand: #e60032;
+      --brand-dark: #b80028;
+      --brand-soft: #fff1f3;
+      --brand-border: #fecdd6;
+      --bg-page: #0f1117;
+      --bg-app: #f5f6f8;
+      --surface: #ffffff;
+      --surface-muted: #f1f3f5;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --text-tertiary: #6b7280;
+      --border: #e5e7eb;
+      --cta: #111827;
+      --cta-hover: #262e3d;
+      --success: #16a34a;
+      --warning: #d97706;
+      --radius-card: 16px;
+      --radius-pill: 999px;
+      --shadow-card: 0 2px 10px rgba(17, 24, 39, 0.05);
+      --shadow-featured: 0 8px 24px rgba(230, 0, 50, 0.14);
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: var(--font);
+      background: radial-gradient(circle at top left, #1e2433 0%, #0f1117 55%, #090b10 100%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      gap: 36px;
+    }
+
+    /* ================= DESKTOP PRESENTATION STAGE ================= */
+    .stage {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 40px;
+      max-width: 1120px;
+      width: 100%;
+    }
+
+    /* ================= PHONE FRAME ================= */
+    .phone-shell {
+      width: 390px;
+      height: 820px;
+      background: #1c1e24;
+      border-radius: 52px;
+      padding: 12px;
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(255, 255, 255, 0.14) inset,
+        0 0 0 4px #2a2d36;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      background: var(--bg-app);
+      border-radius: 40px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Status bar & Dynamic Island */
+    .status-bar {
+      height: 46px;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 26px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      position: relative;
+      flex-shrink: 0;
+      z-index: 30;
+    }
+
+    .dynamic-island {
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      transform: translateX(-50%);
+      width: 114px;
+      height: 30px;
+      background: #000;
+      border-radius: 20px;
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* ================= APP HEADER ================= */
+    .app-header {
+      background: var(--surface);
+      padding: 4px 16px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      z-index: 30;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: #111827;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .icon-btn:active { transform: scale(0.92); }
+    .icon-btn.ghost {
+      background: transparent;
+      color: var(--text-primary);
+    }
+    .icon-btn.ghost:hover { background: var(--surface-muted); }
+
+    .header-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    /* ================= STEPPER ================= */
+    .stepper {
+      background: var(--surface);
+      padding: 4px 20px 12px;
+      border-bottom: 1px solid #f0f2f5;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      position: relative;
+      flex-shrink: 0;
+      z-index: 25;
+    }
+
+    .stepper::before {
+      content: '';
+      position: absolute;
+      top: 15px;
+      left: 56px;
+      right: 56px;
+      height: 2px;
+      background: #e5e7eb;
+      z-index: 0;
+    }
+
+    .step-progress-line {
+      position: absolute;
+      top: 15px;
+      left: 56px;
+      height: 2px;
+      background: var(--brand);
+      z-index: 1;
+      transition: width 0.3s ease;
+      width: 50%;
+    }
+
+    .step-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      z-index: 2;
+      width: 96px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: inherit;
+    }
+
+    .step-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #e5e7eb;
+      color: #6b7280;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s ease;
+    }
+
+    .step-item.done .step-dot,
+    .step-item.active .step-dot {
+      background: var(--brand);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(230, 0, 50, 0.28);
+    }
+
+    .step-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-tertiary);
+      white-space: nowrap;
+    }
+
+    .step-item.active .step-label {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .step-item.done .step-label {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    /* ================= COMPACT STICKY BAR (ON SCROLL) ================= */
+    .sticky-sim-bar {
+      position: absolute;
+      top: 148px;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 22;
+      transform: translateY(-120%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+
+    .sticky-sim-bar.visible {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sticky-sim-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .sticky-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    .sticky-timer {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand);
+      background: var(--brand-soft);
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ================= MAIN SCROLL AREA ================= */
+    .screen-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 16px 28px;
+      scroll-behavior: smooth;
+    }
+    .screen-scroll::-webkit-scrollbar { width: 0; height: 0; }
+
+    /* ================= COMPACT SIM + COUNTDOWN CARD ================= */
+    .sim-summary-card {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 11px 14px;
+      border: 1px solid #eceef2;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .sim-info-left {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .sim-number {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sim-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .sim-type-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #f3f4f6;
+      color: #111827;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .sim-type-chip.esim {
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+    }
+
+    .hold-timer-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .hold-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .hold-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+      color: var(--brand-dark);
+      padding: 4px 9px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hold-pill.urgent {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+      animation: pulseUrgent 1.4s infinite;
+    }
+
+    @keyframes pulseUrgent {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(230, 0, 50, 0.4); }
+      50% { box-shadow: 0 0 0 6px rgba(230, 0, 50, 0); }
+    }
+
+    /* ================= SECTION HEADER & SEARCH ================= */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .search-toggle-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .search-toggle-btn.active {
+      border-color: var(--brand);
+      color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .search-bar-wrap {
+      display: none;
+      margin-bottom: 10px;
+      position: relative;
+    }
+    .search-bar-wrap.open { display: block; }
+
+    .search-input {
+      width: 100%;
+      height: 40px;
+      border-radius: 12px;
+      border: 1.5px solid var(--brand);
+      background: var(--surface);
+      padding: 0 36px 0 36px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text-primary);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(230, 0, 50, 0.08);
+    }
+
+    .search-icon-left {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-tertiary);
+      pointer-events: none;
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: #e5e7eb;
+      color: #374151;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 12px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-clear-btn.visible { display: flex; }
+
+    /* ================= SEGMENTED CONTROL ================= */
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #e9ecf1;
+      padding: 3px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .seg-btn {
+      height: 36px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--text-primary);
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(17, 24, 39, 0.08);
+    }
+
+    /* ================= CATEGORY ICONS (TAB TÙY CHỌN) ================= */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+      align-items: start;
+    }
+
+    .cat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 2px;
+      font-family: inherit;
+    }
+
+    .cat-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1.5px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #374151;
+      transition: all 0.18s ease;
+    }
+
+    .cat-item.active .cat-circle {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      color: var(--brand);
+      box-shadow: 0 4px 12px rgba(230, 0, 50, 0.16);
+    }
+
+    .cat-label {
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    .cat-item.active .cat-label {
+      color: var(--brand-dark);
+      font-weight: 700;
+    }
+
+    /* ================= FILTER & SORT BAR ================= */
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 12px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+
+    .sort-btn {
+      flex-shrink: 0;
+      height: 31px;
+      padding: 0 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sort-btn.active {
+      border-color: var(--cta);
+      background: var(--cta);
+      color: #fff;
+    }
+
+    .filter-chip {
+      flex-shrink: 0;
+      height: 31px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-chip.active {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      color: var(--brand-dark);
+      font-weight: 700;
+    }
+
+    .filter-divider {
+      width: 1px;
+      height: 18px;
+      background: #d1d5db;
+      flex-shrink: 0;
+    }
+
+    /* ================= PACKAGE CARDS ================= */
+    .pkg-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .featured-wrapper {
+      background: linear-gradient(135deg, #e60032 0%, #b80028 100%);
+      border-radius: 18px;
+      padding: 3px;
+      box-shadow: var(--shadow-featured);
+    }
+
+    .featured-ribbon {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 12px 6px;
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .featured-ribbon-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .featured-pill-tag {
+      font-size: 10px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+    }
+
+    .pkg-card {
+      background: var(--surface);
+      border-radius: 15px;
+      border: 1px solid #eceef2;
+      padding: 13px 14px;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .featured-wrapper .pkg-card {
+      border: none;
+      box-shadow: none;
+    }
+    .pkg-card:active { transform: scale(0.988); }
+    .pkg-card.selected-pkg {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 2px rgba(230, 0, 50, 0.15);
+    }
+
+    .pkg-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .pkg-code {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      letter-spacing: 0.01em;
+    }
+
+    .pkg-detail-link {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--brand);
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .pkg-main-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .pkg-data-group {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .pkg-data {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+    .pkg-data small {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .pkg-cycle {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--surface-muted);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .pkg-price {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--brand);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .pkg-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .perk-tags {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .perk-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: #374151;
+      background: #f3f4f6;
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px solid #e5e7eb;
+    }
+    .perk-tag.more {
+      background: #fff;
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    .select-btn {
+      height: 34px;
+      padding: 0 18px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: var(--cta);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .select-btn:hover { background: var(--cta-hover); }
+    .select-btn:active { transform: scale(0.95); }
+
+    .skip-pkg-wrap {
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    .skip-pkg-btn {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      padding: 6px 10px;
+    }
+    .skip-pkg-btn:hover { color: var(--brand); }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--surface);
+      border-radius: 16px;
+      border: 1px dashed #d1d5db;
+    }
+    .empty-state p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin: 8px 0 14px;
+    }
+    .reset-filter-btn {
+      height: 34px;
+      padding: 0 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--brand);
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ================= STEP 3: CHECKOUT VIEW ================= */
+    .checkout-card {
+      background: var(--surface);
+      border-radius: 16px;
+      border: 1px solid #eceef2;
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 12px;
+    }
+
+    .checkout-card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .change-link {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand);
+      cursor: pointer;
+    }
+
+    .order-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      padding: 6px 0;
+      color: var(--text-secondary);
+    }
+    .order-line strong { color: var(--text-primary); }
+    .order-line.total {
+      border-top: 1px dashed #e5e7eb;
+      margin-top: 6px;
+      padding-top: 10px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+    .order-line.total .price-red { color: var(--brand); font-size: 17px; }
+
+    .form-field {
+      margin-bottom: 10px;
+    }
+    .form-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+    .form-field input {
+      width: 100%;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--text-primary);
+      outline: none;
+    }
+    .form-field input:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(230, 0, 50, 0.08);
+    }
+
+    .checkout-footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px 22px;
+      flex-shrink: 0;
+      z-index: 25;
+    }
+
+    .primary-cta {
+      width: 100%;
+      height: 46px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: var(--cta);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .primary-cta:hover { background: var(--cta-hover); }
+    .primary-cta.brand { background: var(--brand); }
+    .primary-cta.brand:hover { background: var(--brand-dark); }
+
+    /* ================= STEP 1: PICK SIM (SEARCH + FILTER) ================= */
+    .sim-search-wrap {
+      position: relative;
+      margin-bottom: 11px;
+    }
+    .sim-search-input {
+      width: 100%;
+      height: 44px;
+      border-radius: 13px;
+      border: 1.5px solid #e5e7eb;
+      background: var(--surface);
+      padding: 0 38px 0 40px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .sim-search-input::placeholder {
+      font-weight: 400;
+      color: #9ca3af;
+      font-size: 13.5px;
+    }
+    .sim-search-input:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(230, 0, 50, 0.08);
+    }
+    .sim-search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-secondary);
+      pointer-events: none;
+    }
+    .sim-search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: #e5e7eb;
+      color: #374151;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .sim-search-clear.visible { display: flex; }
+
+    .sim-format-toggle {
+      display: inline-flex;
+      background: #e9ecf1;
+      border-radius: 9px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .sim-format-btn {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 4px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sim-format-btn.active {
+      background: var(--surface);
+      color: var(--brand-dark);
+      font-weight: 700;
+      box-shadow: 0 1px 4px rgba(17, 24, 39, 0.08);
+    }
+
+    .sim-result-count {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-bottom: 9px;
+    }
+    .sim-result-count strong { color: var(--text-primary); }
+
+    .sim-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 14px;
+      border-radius: 13px;
+      background: var(--surface);
+      border: 1.5px solid #eceef2;
+      margin-bottom: 9px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.12s ease, background 0.15s ease;
+    }
+    .sim-option:active { transform: scale(0.99); }
+    .sim-option:hover { border-color: #d1d5db; }
+    .sim-option.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+    }
+    .sim-opt-number {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.015em;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .sim-opt-hl { color: var(--brand); font-weight: 800; }
+    .sim-opt-price {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ================= BOTTOM SHEET ================= */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.5);
+      backdrop-filter: blur(2px);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+      display: flex;
+      align-items: flex-end;
+    }
+    .overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .overlay.center {
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .sheet {
+      width: 100%;
+      background: var(--surface);
+      border-radius: 24px 24px 0 0;
+      padding: 10px 18px 26px;
+      transform: translateY(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      max-height: 82%;
+      display: flex;
+      flex-direction: column;
+    }
+    .overlay.open .sheet { transform: translateY(0); }
+
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 4px;
+      background: #d1d5db;
+      margin: 0 auto 12px;
+      flex-shrink: 0;
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .sheet-body {
+      overflow-y: auto;
+      padding-bottom: 14px;
+    }
+
+    .sheet-benefit-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin: 12px 0;
+    }
+    .sheet-benefit-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text-primary);
+    }
+    .benefit-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #dcfce7;
+      color: #15803d;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .sheet-note {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    /* ================= MODAL (EXPIRED / SUCCESS) ================= */
+    .modal-box {
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 22px 20px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    .modal-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+    .modal-icon.ok {
+      background: #dcfce7;
+      color: #16a34a;
+    }
+    .modal-box h3 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .modal-box p {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .secondary-cta {
+      width: 100%;
+      height: 42px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ================= TOAST ================= */
+    .toast {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(17, 24, 39, 0.94);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: var(--radius-pill);
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ================= HOME INDICATOR ================= */
+    .home-bar {
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-app);
+      flex-shrink: 0;
+    }
+    .home-bar.white { background: var(--surface); }
+    .home-bar span {
+      width: 128px;
+      height: 4px;
+      border-radius: 4px;
+      background: #111827;
+      opacity: 0.22;
+    }
+
+    /* ================= SIDE PANEL (DEMO CONTROLS) ================= */
+    .inspector {
+      flex: 1;
+      max-width: 420px;
+      color: #e5e7eb;
+      padding-top: 12px;
+    }
+
+    .badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #fb7185;
+      background: rgba(230, 0, 50, 0.16);
+      border: 1px solid rgba(251, 113, 133, 0.35);
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 12px;
+    }
+
+    .inspector h1 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .inspector p.lead {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #9ca3af;
+      margin-bottom: 22px;
+    }
+
+    .panel-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .panel-card h2 {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #f3f4f6;
+      margin-bottom: 10px;
+    }
+
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .check-list li {
+      font-size: 13px;
+      line-height: 1.45;
+      color: #d1d5db;
+      display: flex;
+      gap: 8px;
+    }
+    .check-dot {
+      color: #fb7185;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .demo-btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .demo-btn {
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: #f9fafb;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+    .demo-btn:hover {
+      background: rgba(230, 0, 50, 0.22);
+      border-color: rgba(251, 113, 133, 0.45);
+    }
+
+    /* ================= ENTRY SCREEN (FLOW A) & KIDS BANNER ================= */
+    .entry-card {
+      background: var(--surface);
+      border: 1.5px solid #e5e7eb;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+    }
+    .entry-card:hover {
+      border-color: var(--brand);
+      box-shadow: 0 6px 18px rgba(230, 0, 50, 0.1);
+    }
+    .entry-card:active { transform: scale(0.99); }
+    .entry-card.kids:hover {
+      border-color: #059669;
+      box-shadow: 0 6px 18px rgba(5, 150, 105, 0.12);
+    }
+    .entry-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+    .entry-card.kids .entry-icon {
+      background: #ecfdf5;
+      color: #059669;
+    }
+    .entry-body { flex: 1; }
+    .entry-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .entry-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+    .entry-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      white-space: nowrap;
+    }
+    .entry-desc {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+    .entry-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .entry-chip {
+      font-size: 11px;
+      font-weight: 600;
+      color: #374151;
+      background: #f3f4f6;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .kids-banner {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    .kids-banner strong { color: #064e3b; }
+
+    .kids-rescue-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      margin-top: 8px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px dashed #6ee7b7;
+      background: #f0fdf4;
+      color: #047857;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .segmented.three-col {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+    .segmented.three-col .seg-btn {
+      font-size: 12.5px;
+      padding: 0 4px;
+    }
+
+    .flow-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .flow-btn {
+      padding: 10px 10px;
+      border-radius: 11px;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: #d1d5db;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+    .flow-btn span {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 500;
+      color: #9ca3af;
+      margin-top: 2px;
+    }
+    .flow-btn.active {
+      background: rgba(230, 0, 50, 0.24);
+      border-color: #fb7185;
+      color: #fff;
+    }
+    .flow-btn.active span { color: #fecdd6; }
+
+    /* ================= CHECKOUT: AUTOFILL, DELIVERY & EKYC ================= */
+    .autofill-card {
+      background: linear-gradient(135deg, #fff1f3 0%, #fff 100%);
+      border: 1px solid var(--brand-border);
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .autofill-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .autofill-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--brand);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .autofill-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .autofill-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .autofill-btn {
+      flex-shrink: 0;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: none;
+      background: var(--brand);
+      color: #fff;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .autofill-btn.applied {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .delivery-info-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      color: #075985;
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.45;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .store-card {
+      border: 1.5px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .store-card.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+    }
+    .store-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+    .store-meta {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+    .store-dist {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--brand);
+      white-space: nowrap;
+    }
+
+    /* Post-order eKYC Guide Screen */
+    .order-success-banner {
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 15px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .order-success-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ekyc-step-card {
+      display: flex;
+      gap: 11px;
+      padding: 11px 0;
+      border-bottom: 1px dashed #e5e7eb;
+    }
+    .ekyc-step-card:last-child { border-bottom: none; padding-bottom: 2px; }
+    .ekyc-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .ekyc-num.done {
+      background: #dcfce7;
+      color: #15803d;
+    }
+    .ekyc-num.active {
+      background: var(--brand);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(230, 0, 50, 0.28);
+    }
+    .ekyc-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+    .ekyc-desc {
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: var(--text-secondary);
+    }
+    .ekyc-sim-box {
+      background: #f9fafb;
+      border: 1.5px dashed #d1d5db;
+      border-radius: 14px;
+      padding: 18px 14px;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 860px) {
+      body { padding: 0; background: var(--bg-app); }
+      .stage { flex-direction: column; align-items: center; gap: 0; }
+      .inspector { display: none; }
+      .phone-shell {
+        width: 100vw;
+        height: 100dvh;
+        border-radius: 0;
+        padding: 0;
+        box-shadow: none;
+        background: var(--bg-app);
+      }
+      .phone-screen { border-radius: 0; }
+      .status-bar, .dynamic-island { display: none; }
+      .sticky-sim-bar { top: 102px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <!-- ================= PHONE PROTOTYPE ================= -->
+    <div class="phone-shell">
+      <div class="phone-screen">
+        <!-- Status Bar -->
+        <div class="status-bar">
+          <span>9:41</span>
+          <div class="dynamic-island"></div>
+          <div class="status-icons">
+            <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="4.5" width="3" height="6.5" rx="1"/><rect x="9" y="2" width="3" height="9" rx="1"/><rect x="13.5" y="0" width="2.5" height="11" rx="1" opacity=".35"/></svg>
+            <svg width="22" height="11" viewBox="0 0 22 11" fill="none"><rect x="0.5" y="0.5" width="18" height="10" rx="2.5" stroke="currentColor"/><rect x="2" y="2" width="13" height="7" rx="1.2" fill="currentColor"/><rect x="19.5" y="3.5" width="2" height="4" rx="1" fill="currentColor"/></svg>
+          </div>
+        </div>
+
+        <!-- App Header -->
+        <header class="app-header">
+          <div class="header-left">
+            <button class="icon-btn" id="btnBack" aria-label="Quay lại">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <span class="header-title">Mua SIM - eSIM</span>
+          </div>
+          <button class="icon-btn ghost" id="btnSupport" aria-label="Hỗ trợ CSKH">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0118 0v6"/><path d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3zM3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z"/></svg>
+          </button>
+        </header>
+
+        <!-- Stepper -->
+        <nav class="stepper" aria-label="Tiến trình mua SIM">
+          <div class="step-progress-line" id="stepProgressLine"></div>
+          <button class="step-item done" data-step="1" id="stepBtn1">
+            <span class="step-dot" id="stepDot1">✓</span>
+            <span class="step-label">Chọn số</span>
+          </button>
+          <button class="step-item active" data-step="2" id="stepBtn2">
+            <span class="step-dot" id="stepDot2">2</span>
+            <span class="step-label">Chọn gói</span>
+          </button>
+          <button class="step-item" data-step="3" id="stepBtn3">
+            <span class="step-dot" id="stepDot3">3</span>
+            <span class="step-label">Xác nhận &amp; TT</span>
+          </button>
+        </nav>
+
+        <!-- Sticky collapsed bar when scrolling Step 2 -->
+        <div class="sticky-sim-bar" id="stickySimBar">
+          <div class="sticky-sim-left">
+            <span id="stickySimNumber">0941 079 116</span>
+            <span class="sticky-badge" id="stickySimType">eSIM</span>
+          </div>
+          <div class="sticky-timer" id="stickyTimer">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span id="stickyTimerText">19:57</span>
+          </div>
+        </div>
+
+        <!-- ========== ENTRY SCREEN (PHƯƠNG ÁN A) ========== -->
+        <main class="screen-scroll" id="viewEntry">
+          <div style="margin-bottom: 14px;">
+            <h2 class="section-title" style="font-size: 20px; margin-bottom: 5px;">Bạn muốn mua SIM cho ai?</h2>
+            <p style="font-size: 13px; line-height: 1.45; color: var(--text-secondary);">Chọn đúng loại SIM để xem kho số và gói cước phù hợp nhất.</p>
+          </div>
+
+          <button type="button" class="entry-card" id="entryStandardBtn">
+            <div class="entry-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0114 0"/></svg>
+            </div>
+            <div class="entry-body">
+              <div class="entry-title-row">
+                <span class="entry-title">SIM cá nhân (Tiêu chuẩn)</span>
+              </div>
+              <p class="entry-desc">Kho số đại trà đa dạng, linh hoạt trả trước hoặc trả sau.</p>
+              <div class="entry-chips">
+                <span class="entry-chip">Trả trước / Trả sau</span>
+                <span class="entry-chip">eSIM · SIM vật lý</span>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="entry-card kids" id="entryKidsBtn">
+            <div class="entry-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.4 8.2-8 9-4.6-.8-8-4-8-9V7l8-4z"/><path d="M9.5 12.2l1.7 1.7 3.6-3.8"/></svg>
+            </div>
+            <div class="entry-body">
+              <div class="entry-title-row">
+                <span class="entry-title">SIM cho con</span>
+                <span class="entry-tag">6–15 tuổi</span>
+              </div>
+              <p class="entry-desc">Kho số riêng cho trẻ em. Bố/mẹ đứng tên, kiểm soát nội dung &amp; chi tiêu.</p>
+              <div class="entry-chips">
+                <span class="entry-chip">Kho số riêng</span>
+                <span class="entry-chip">An toàn mạng</span>
+                <span class="entry-chip">Gói học tập</span>
+              </div>
+            </div>
+          </button>
+        </main>
+
+        <!-- ========== STEP 1: CHỌN SỐ (SEARCH + SUBTYPE + ESIM) ========== -->
+        <main class="screen-scroll hidden" id="viewStep1">
+          <div class="section-head" style="margin-bottom: 11px;">
+            <h2 class="section-title" id="step1Heading">Chọn số</h2>
+            <div class="sim-format-toggle" role="group" aria-label="Hình thức SIM">
+              <button type="button" class="sim-format-btn active" id="pickEsimBtn">eSIM</button>
+              <button type="button" class="sim-format-btn" id="pickPhysicalBtn">SIM vật lý</button>
+            </div>
+          </div>
+
+          <div class="sim-search-wrap">
+            <svg class="sim-search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            <input type="text" inputmode="search" class="sim-search-input" id="simSearchInput" placeholder="Tìm theo đầu số 09*, 08*, 03*,..." />
+            <button type="button" class="sim-search-clear" id="simSearchClear" aria-label="Xóa số đang tìm">×</button>
+          </div>
+
+          <div class="segmented" id="subTypeSegmented" style="margin-bottom: 11px;">
+            <button type="button" class="seg-btn active" id="pickPrepaidBtn">Trả trước</button>
+            <button type="button" class="seg-btn" id="pickPostpaidBtn">Trả sau</button>
+            <button type="button" class="seg-btn hidden" id="pickKidsBtn">Cho con</button>
+          </div>
+
+          <!-- Context banner for Kids SIM -->
+          <div class="kids-banner hidden" id="kidsBanner">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0; margin-top:1px;"><path d="M12 3l8 4v5c0 5-3.4 8.2-8 9-4.6-.8-8-4-8-9V7l8-4z"/><path d="M9.5 12.2l1.7 1.7 3.6-3.8"/></svg>
+            <span><strong>Kho số riêng (6–15 tuổi):</strong> Bố/mẹ đứng tên hợp đồng. Nếu lắp <em>đồng hồ định vị</em>, hãy chọn <strong>SIM vật lý</strong>.</span>
+          </div>
+
+          <!-- Default SIM category chips -->
+          <div class="filter-row" id="simCatRow" style="margin-bottom: 10px;">
+            <button type="button" class="filter-chip active" data-simcat="all">Tất cả</button>
+            <button type="button" class="filter-chip" data-simcat="birth" id="simBirthChip">SIM năm sinh</button>
+            <button type="button" class="filter-chip" data-simcat="step">SIM số tiến</button>
+            <button type="button" class="filter-chip" data-simcat="lucky">SIM Lộc phát</button>
+          </div>
+
+          <!-- Smart match chips shown when searching -->
+          <div class="filter-row hidden" id="simMatchRow" style="margin-bottom: 8px;">
+            <button type="button" class="filter-chip active" data-match="contains" id="matchContainsChip">Có chứa</button>
+            <button type="button" class="filter-chip" data-match="ends" id="matchEndsChip">Kết thúc bằng</button>
+          </div>
+
+          <div class="sim-result-count hidden" id="simResultCount"></div>
+          <div id="simListContainer"></div>
+
+          <!-- Rescue link shown in Flow A when user is in Standard SIM -->
+          <button type="button" class="kids-rescue-link hidden" id="kidsRescueLink">
+            <span>Mua SIM cho con (6–15 tuổi)? Xem kho số riêng</span>
+            <span>→</span>
+          </button>
+        </main>
+
+        <!-- ========== STEP 2: CHỌN GÓI CƯỚC (MAIN UPGRADE) ========== -->
+        <main class="screen-scroll" id="viewStep2">
+          <!-- Compact SIM + Hold Timer Card -->
+          <div class="sim-summary-card" id="simSummaryCard">
+            <div class="sim-info-left">
+              <div class="sim-number" id="displaySimNumber">0941 079 116</div>
+              <div class="sim-meta">
+                <button class="sim-type-chip" id="subTypeChip" title="Bấm để đổi Trả trước / Trả sau">
+                  <span id="displaySubType">Trả trước</span>
+                </button>
+                <span>·</span>
+                <button class="sim-type-chip esim" id="simTypeChip" title="Bấm để đổi eSIM / SIM vật lý">
+                  <span id="displaySimType">eSIM</span>
+                </button>
+              </div>
+            </div>
+            <div class="hold-timer-box">
+              <span class="hold-label">Giữ số trong</span>
+              <span class="hold-pill" id="holdPill">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <span id="holdTimerText">19:57</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Section Header + Search -->
+          <div class="section-head">
+            <h2 class="section-title">Chọn gói cước</h2>
+            <button class="search-toggle-btn" id="searchToggleBtn" aria-label="Tìm mã gói cước">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            </button>
+          </div>
+
+          <div class="search-bar-wrap" id="searchBarWrap">
+            <svg class="search-icon-left" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            <input type="text" class="search-input" id="searchInput" placeholder="Tìm mã gói (VD: ST150K, 5GTAMMI10, TikTok...)" />
+            <button class="search-clear-btn" id="searchClearBtn" aria-label="Xóa tìm kiếm">×</button>
+          </div>
+
+          <!-- Segmented Control -->
+          <div class="segmented" role="tablist">
+            <button class="seg-btn active" role="tab" id="tabRecommended">Đề xuất</button>
+            <button class="seg-btn" role="tab" id="tabCustom">Tùy chọn</button>
+          </div>
+
+          <!-- Tab: Tùy chọn Controls -->
+          <div id="customControls" class="hidden">
+            <div class="cat-grid">
+              <button class="cat-item active" data-cat="exclusive">
+                <span class="cat-circle">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9l4-6z"/><path d="M2 9h20M12 21l4-12-4-6-4 6 4 12z"/></svg>
+                </span>
+                <span class="cat-label">Độc quyền</span>
+              </button>
+              <button class="cat-item" data-cat="data">
+                <span class="cat-circle">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19h4V11H4v8zM10 19h4V5h-4v14zM16 19h4v-6h-4v6z"/></svg>
+                </span>
+                <span class="cat-label">Data</span>
+              </button>
+              <button class="cat-item" data-cat="combo">
+                <span class="cat-circle">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+                </span>
+                <span class="cat-label">Data &amp; Thoại</span>
+              </button>
+              <button class="cat-item" data-cat="digital">
+                <span class="cat-circle">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M10 9l5 2.5L10 14V9zM8 21h8"/></svg>
+                </span>
+                <span class="cat-label">Nội dung số</span>
+              </button>
+            </div>
+
+            <div class="filter-row">
+              <button class="sort-btn" id="sortPriceBtn">Giá ↕</button>
+              <span class="filter-divider"></span>
+              <button class="filter-chip active" data-cycle="all">Tất cả</button>
+              <button class="filter-chip" data-cycle="30">30 ngày</button>
+              <button class="filter-chip" data-cycle="90">90 ngày</button>
+              <button class="filter-chip" data-cycle="360">12 tháng</button>
+              <button class="filter-chip" data-cycle="short">Gói giờ</button>
+            </div>
+          </div>
+
+          <!-- Package List Container -->
+          <div class="pkg-list" id="pkgList"></div>
+
+          <!-- Optional skip link -->
+          <div class="skip-pkg-wrap">
+            <button class="skip-pkg-btn" id="skipPkgBtn">Chỉ mua SIM, chọn gói sau →</button>
+          </div>
+        </main>
+
+        <!-- ========== STEP 3: XÁC NHẬN & THANH TOÁN ========== -->
+        <main class="screen-scroll hidden" id="viewStep3">
+          <div class="checkout-card">
+            <div class="checkout-card-title">
+              <span>Thông tin thuê bao</span>
+              <button class="change-link" id="editSimBtn">Đổi số</button>
+            </div>
+            <div class="order-line">
+              <span>Số thuê bao</span>
+              <strong id="coSimNumber">0941 079 116</strong>
+            </div>
+            <div class="order-line">
+              <span>Loại SIM</span>
+              <strong id="coSimType">Thuê bao trả trước · eSIM</strong>
+            </div>
+            <div class="order-line">
+              <span>Thời gian giữ số còn lại</span>
+              <strong style="color: var(--brand);" id="coTimer">19:57</strong>
+            </div>
+          </div>
+
+          <div class="checkout-card">
+            <div class="checkout-card-title">
+              <span>Gói cước đã chọn</span>
+              <button class="change-link" id="editPkgBtn">Đổi gói</button>
+            </div>
+            <div class="order-line">
+              <span id="coPkgName">5GTAMMI10 (30 ngày)</span>
+              <strong id="coPkgPrice">280.000đ</strong>
+            </div>
+            <div class="order-line">
+              <span>Phí SIM &amp; hòa mạng</span>
+              <strong id="coSimFee">50.000đ</strong>
+            </div>
+            <div class="order-line total">
+              <span>Tổng thanh toán</span>
+              <span class="price-red" id="coTotal">330.000đ</span>
+            </div>
+          </div>
+
+          <!-- Hình thức nhận SIM -->
+          <div class="checkout-card">
+            <div class="checkout-card-title">
+              <span>Hình thức nhận SIM</span>
+              <span style="font-size:11px; font-weight:600; color:#16a34a;" id="deliveryFeeTag">Miễn phí</span>
+            </div>
+
+            <!-- Auto message when eSIM -->
+            <div id="deliveryEsimWrap" class="delivery-info-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0; margin-top:1px;"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3"/></svg>
+              <div>
+                <strong>Nhận mã QR eSIM online</strong><br />
+                Gửi qua Email &amp; lưu sẵn trong ứng dụng ngay sau khi hoàn tất xác thực eKYC.
+              </div>
+            </div>
+
+            <!-- Physical SIM delivery options -->
+            <div id="deliveryPhysicalWrap" class="hidden">
+              <div class="segmented" style="margin-bottom: 10px;">
+                <button type="button" class="seg-btn active" id="delivHomeBtn">Giao tận nơi</button>
+                <button type="button" class="seg-btn" id="delivStoreBtn">Cửa hàng Viettel</button>
+              </div>
+
+              <div id="delivHomeFields">
+                <div class="form-field" style="margin-bottom: 8px;">
+                  <label for="inputAddress">Địa chỉ giao SIM</label>
+                  <input id="inputAddress" type="text" placeholder="Số nhà, đường, phường/xã, quận/huyện" />
+                </div>
+                <div style="font-size:11.5px; color:#6b7280;">Dự kiến giao trong <strong>1–2 ngày làm việc</strong>.</div>
+              </div>
+
+              <div id="delivStoreFields" class="hidden">
+                <div style="font-size:11.5px; color:var(--text-secondary); margin-bottom:8px;">Chọn cửa hàng Viettel gần bạn để nhận SIM:</div>
+                <div id="storeListContainer"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Điền nhanh thông tin sẵn có -->
+          <div class="autofill-card" id="autofillCard">
+            <div class="autofill-left">
+              <span class="autofill-avatar">MA</span>
+              <div style="min-width:0;">
+                <div class="autofill-title">Thông tin đã lưu (My Viettel)</div>
+                <div class="autofill-sub">Nguyễn Minh Anh · 0988 123 456</div>
+              </div>
+            </div>
+            <button type="button" class="autofill-btn" id="autofillBtn">Dùng ngay</button>
+          </div>
+
+          <div class="checkout-card">
+            <div class="checkout-card-title">
+              <span id="contactCardTitle">Thông tin người nhận</span>
+            </div>
+            <div class="form-field">
+              <label for="inputName" id="contactNameLabel">Họ và tên</label>
+              <input id="inputName" type="text" placeholder="Ví dụ: Nguyễn Minh Anh" />
+            </div>
+            <div class="form-field">
+              <label for="inputPhone">Số điện thoại liên hệ</label>
+              <input id="inputPhone" type="tel" placeholder="09xx xxx xxx" />
+            </div>
+            <div class="form-field hidden" id="childBirthField">
+              <label for="inputChildBirth">Năm sinh của bé (6–15 tuổi)</label>
+              <input id="inputChildBirth" type="text" placeholder="Ví dụ: 2015" />
+            </div>
+            <div class="form-field" style="margin-bottom: 0;">
+              <label for="inputEmail" id="contactExtraLabel">Email nhận mã QR eSIM</label>
+              <input id="inputEmail" type="email" placeholder="tenban@email.com" />
+            </div>
+          </div>
+          <p style="font-size:11.5px; color:#6b7280; text-align:center; padding:0 8px;">
+            Dữ liệu bạn nhập được giữ nguyên kể cả khi quay lại đổi gói ở bước 2.
+          </p>
+        </main>
+
+        <!-- ========== STEP 4: SAU THANH TOÁN & HƯỚNG DẪN eKYC ========== -->
+        <main class="screen-scroll hidden" id="viewEkyc">
+          <div class="order-success-banner">
+            <div class="order-success-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            </div>
+            <div>
+              <div style="font-size:15px; font-weight:800;">Đặt mua thành công!</div>
+              <div style="font-size:12px; opacity:.92;" id="ekycOrderCode">Mã đơn: #VT-261225-8821</div>
+            </div>
+          </div>
+
+          <div class="checkout-card" style="padding:12px 14px;">
+            <div class="order-line" style="padding:4px 0;">
+              <span>Số thuê bao</span>
+              <strong id="ekycSimNum">0941 079 116</strong>
+            </div>
+            <div class="order-line" style="padding:4px 0;">
+              <span>Hình thức nhận</span>
+              <strong id="ekycDeliveryLabel">eSIM qua Email &amp; App</strong>
+            </div>
+          </div>
+
+          <div class="kids-banner hidden" id="ekycKidsNote">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0; margin-top:1px;"><path d="M12 3l8 4v5c0 5-3.4 8.2-8 9-4.6-.8-8-4-8-9V7l8-4z"/><path d="M9.5 12.2l1.7 1.7 3.6-3.8"/></svg>
+            <span><strong>Lưu ý SIM cho con:</strong> Vui lòng thực hiện eKYC bằng <strong>CCCD của bố/mẹ</strong> (người đứng tên hợp đồng).</span>
+          </div>
+
+          <div class="checkout-card">
+            <div class="checkout-card-title" style="margin-bottom:4px;">
+              <span>Hoàn thành xác thực eKYC (3 bước)</span>
+              <span style="font-size:11px; color:var(--text-tertiary);">~2 phút</span>
+            </div>
+
+            <div class="ekyc-step-card">
+              <span class="ekyc-num" id="ekycDot1">1</span>
+              <div>
+                <div class="ekyc-title">Chụp ảnh CCCD gắn chip</div>
+                <div class="ekyc-desc">Mặt trước &amp; mặt sau rõ nét, đủ 4 góc, không bị lóa sáng.</div>
+              </div>
+            </div>
+            <div class="ekyc-step-card">
+              <span class="ekyc-num" id="ekycDot2">2</span>
+              <div>
+                <div class="ekyc-title">Xác thực khuôn mặt</div>
+                <div class="ekyc-desc">Đưa khuôn mặt vào khung tròn, nhìn thẳng nơi đủ ánh sáng.</div>
+              </div>
+            </div>
+            <div class="ekyc-step-card">
+              <span class="ekyc-num" id="ekycDot3">3</span>
+              <div>
+                <div class="ekyc-title">Ký hợp đồng &amp; kích hoạt SIM</div>
+                <div class="ekyc-desc" id="ekycStep3Desc">Xác nhận OTP, nhận mã QR eSIM và kích hoạt dùng ngay.</div>
+              </div>
+            </div>
+
+            <!-- Interactive mini eKYC simulation area -->
+            <div class="ekyc-sim-box hidden" id="ekycSimBox">
+              <div style="font-size:13.5px; font-weight:800; color:var(--text-primary); margin-bottom:4px;" id="ekycSimTitle">Bước 1/3: Chụp CCCD gắn chip</div>
+              <p style="font-size:12px; color:var(--text-secondary); margin-bottom:12px;" id="ekycSimDesc">Đặt mặt trước CCCD vào giữa khung hình để hệ thống tự nhận diện.</p>
+              <button type="button" class="primary-cta brand" style="height:40px; font-size:13.5px;" id="ekycNextActionBtn">Chụp &amp; tiếp tục</button>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:8px; margin-top:4px;">
+            <button type="button" class="primary-cta brand" id="startEkycBtn">Bắt đầu eKYC ngay</button>
+            <button type="button" class="secondary-cta" id="laterEkycBtn">Để sau, hoàn tất khi nhận SIM</button>
+          </div>
+        </main>
+
+        <div class="checkout-footer hidden" id="checkoutFooter">
+          <button class="primary-cta brand" id="submitOrderBtn">Thanh toán ngay · 330.000đ</button>
+        </div>
+
+        <!-- Home indicator -->
+        <div class="home-bar" id="homeBar"><span></span></div>
+
+        <!-- ========== BOTTOM SHEET: CHI TIẾT GÓI ========== -->
+        <div class="overlay" id="detailOverlay">
+          <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+            <div class="sheet-handle"></div>
+            <div class="sheet-head">
+              <div>
+                <div style="font-size:12px; font-weight:700; color:var(--brand);" id="sheetCode">5GTAMMI10</div>
+                <h3 style="font-size:20px; font-weight:800; margin-top:2px;" id="sheetTitle">6GB/ngày · 30 ngày</h3>
+              </div>
+              <button class="icon-btn ghost" id="closeSheetBtn" aria-label="Đóng">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+            <div class="sheet-body">
+              <div style="display:flex; align-items:baseline; justify-content:space-between; background:var(--brand-soft); border:1px solid var(--brand-border); padding:10px 14px; border-radius:12px;">
+                <span style="font-size:12.5px; font-weight:600; color:var(--brand-dark);">Giá gói cước</span>
+                <strong style="font-size:19px; font-weight:800; color:var(--brand);" id="sheetPrice">280.000đ</strong>
+              </div>
+              <ul class="sheet-benefit-list" id="sheetBenefits"></ul>
+              <div class="sheet-note" id="sheetNote"></div>
+            </div>
+            <button class="primary-cta" id="sheetSelectBtn">Chọn gói này</button>
+          </div>
+        </div>
+
+        <!-- ========== MODAL: HẾT GIỜ GIỮ SỐ ========== -->
+        <div class="overlay center" id="expiredOverlay">
+          <div class="modal-box">
+            <div class="modal-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </div>
+            <h3>Đã hết thời gian giữ số</h3>
+            <p>Số <strong id="expiredSimNum">0941 079 116</strong> sắp được mở lại cho khách hàng khác. Bạn muốn gia hạn giữ số hay chọn số mới?</p>
+            <div class="modal-actions">
+              <button class="primary-cta brand" id="extendHoldBtn">Gia hạn thêm 15 phút</button>
+              <button class="secondary-cta" id="pickAnotherSimBtn">Chọn số khác (giữ nguyên gói)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== MODAL: ĐẶT MUA THÀNH CÔNG ========== -->
+        <div class="overlay center" id="successOverlay">
+          <div class="modal-box">
+            <div class="modal-icon ok">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            </div>
+            <h3>Đơn hàng đã sẵn sàng!</h3>
+            <p id="successMsg">Bạn đã chọn <strong>0941 079 116 (eSIM)</strong> kèm gói <strong>5GTAMMI10</strong>.</p>
+            <div class="modal-actions">
+              <button class="primary-cta" id="resetProtoBtn">Trải nghiệm lại từ bước 2</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Toast -->
+        <div class="toast" id="toast"></div>
+      </div>
+    </div>
+
+    <!-- ================= RIGHT PANEL: NOTES & DEMO TRIGGERS ================= -->
+    <aside class="inspector">
+      <div class="badge-top">● Interactive CX / UI / UX Prototype</div>
+      <h1>Luồng Chọn Gói Cước — Mua SIM &amp; eSIM</h1>
+      <p class="lead">
+        Bản mẫu này đã áp dụng đầy đủ các đề xuất nâng cấp từ màn hình 1–2 của bạn, đồng thời khắc phục các điểm nghẽn về logic sản phẩm, không gian hiển thị và điều hướng.
+      </p>
+
+      <div class="panel-card">
+        <h2>So sánh 2 phương án SIM 6–15 tuổi</h2>
+        <div class="flow-switcher">
+          <button type="button" class="flow-btn active" id="modeFlowABtn">
+            Phương án A
+            <span>Tách ở màn đầu</span>
+          </button>
+          <button type="button" class="flow-btn" id="modeFlowBBtn">
+            Phương án B
+            <span>3 tab ở Bước 1</span>
+          </button>
+        </div>
+        <p style="font-size:12px; color:#9ca3af; line-height:1.45;" id="flowModeDesc">
+          Tách rõ <strong>SIM cá nhân</strong> và <strong>SIM cho con (6–15 tuổi)</strong> ngay trước khi vào chọn số để không trộn lẫn kho số đại trà.
+        </p>
+      </div>
+
+      <div class="panel-card">
+        <h2>Các điểm đã tối ưu</h2>
+        <ul class="check-list">
+          <li><span class="check-dot">✓</span><span><strong>Gói “Lựa chọn tốt nhất” hợp lý:</strong> Dùng <code>5GTAMMI10</code> (30 ngày) thay cho gói 6 giờ; gói giờ chuyển sang bộ lọc <em>Gói giờ</em> và sửa đúng đơn vị <code>3GB / 6 giờ</code>.</span></li>
+          <li><span class="check-dot">✓</span><span><strong>Gộp thẻ số SIM + giữ số:</strong> Nhẹ nhàng hơn về thị giác, giữ lại nhãn <code>eSIM</code> / <code>SIM vật lý</code> và format số <code>0941 079 116</code>.</span></li>
+          <li><span class="check-dot">✓</span><span><strong>Sticky bar khi cuộn:</strong> Thu gọn thanh số SIM + đếm ngược để ưu tiên không gian xem danh sách gói.</span></li>
+          <li><span class="check-dot">✓</span><span><strong>Bổ sung Tìm kiếm &amp; trạng thái Sắp xếp:</strong> Nút kính lúp tìm mã gói; nút Giá hiển thị rõ <em>Thấp → Cao</em> / <em>Cao → Thấp</em>.</span></li>
+          <li><span class="check-dot">✓</span><span><strong>Bottom Sheet xem chi tiết:</strong> Không thoát khỏi trang hay ngắt quãng đồng hồ giữ số.</span></li>
+          <li><span class="check-dot">✓</span><span><strong>Stepper khớp luồng:</strong> Đổi thành <em>Xác nhận &amp; TT</em>; quay lại đổi gói vẫn giữ nguyên dữ liệu đã nhập.</span></li>
+        </ul>
+      </div>
+
+      <div class="panel-card">
+        <h2>Kịch bản test nhanh</h2>
+        <div class="demo-btn-grid">
+          <button class="demo-btn" id="demoTabCustom">Mở tab “Tùy chọn”</button>
+          <button class="demo-btn" id="demoOpenSearch">Mở tìm kiếm “ST150K”</button>
+          <button class="demo-btn" id="demoOpenSheet">Xem Bottom Sheet gói</button>
+          <button class="demo-btn" id="demoUrgent">Test đếm ngược gấp (&lt;1p)</button>
+          <button class="demo-btn" id="demoExpire">Test popup hết giữ số</button>
+          <button class="demo-btn" id="demoToggleEsim">Đổi eSIM ↔ SIM vật lý</button>
+          <button class="demo-btn" id="demoToggleSubType">Đổi Trả trước ↔ Trả sau</button>
+          <button class="demo-btn" id="demoSearchSim0989">Bước 1: Tìm số “0989”</button>
+          <button class="demo-btn" id="demoOpenEkyc" style="grid-column: span 2;">Xem màn hình sau TT &amp; hướng dẫn eKYC</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // ================= DATA =================
+    const SIM_OPTIONS = [
+      { raw: '0941079116', formatted: '0941 079 116', price: 50000, cats: ['lucky'] },
+      { raw: '0989123456', formatted: '0989 123 456', price: 50000, cats: ['step'] },
+      { raw: '0989686868', formatted: '0989 686 868', price: 50000, cats: ['lucky'] },
+      { raw: '0989199888', formatted: '0989 199 888', price: 50000, cats: ['birth', 'lucky'] },
+      { raw: '0989200102', formatted: '0989 200 102', price: 50000, cats: ['birth'] },
+      { raw: '0868345678', formatted: '0868 345 678', price: 50000, cats: ['step', 'lucky'] },
+      { raw: '0396199699', formatted: '0396 199 699', price: 50000, cats: ['birth'] },
+      { raw: '0972004888', formatted: '0972 004 888', price: 50000, cats: ['birth', 'lucky'] },
+      { raw: '0869456789', formatted: '0869 456 789', price: 50000, cats: ['step'] },
+      { raw: '0357688688', formatted: '0357 688 688', price: 50000, cats: ['lucky'] },
+      { raw: '0963000989', formatted: '0963 000 989', price: 50000, cats: ['lucky'] },
+      { raw: '0989246899', formatted: '0989 246 899', price: 50000, cats: ['step'] },
+      { raw: '0389199968', formatted: '0389 199 968', price: 50000, cats: ['birth', 'lucky'] }
+    ];
+
+    // Kho số riêng dành cho trẻ em 6–15 tuổi (không trùng kho đại trà)
+    const KIDS_SIM_OPTIONS = [
+      { raw: '0989201568', formatted: '0989 201 568', price: 50000, cats: ['birth', 'lucky'] },
+      { raw: '0868201888', formatted: '0868 201 888', price: 50000, cats: ['birth', 'lucky'] },
+      { raw: '0396201666', formatted: '0396 201 666', price: 50000, cats: ['birth'] },
+      { raw: '0972201499', formatted: '0972 201 499', price: 50000, cats: ['birth'] },
+      { raw: '0869202068', formatted: '0869 202 068', price: 50000, cats: ['birth', 'lucky'] },
+      { raw: '0357201234', formatted: '0357 201 234', price: 50000, cats: ['step', 'birth'] },
+      { raw: '0988201777', formatted: '0988 201 777', price: 50000, cats: ['birth', 'lucky'] },
+      { raw: '0963201345', formatted: '0963 201 345', price: 50000, cats: ['step', 'birth'] }
+    ];
+
+    const PACKAGES = [
+      {
+        id: '5GTAMMI10',
+        code: '5GTAMMI10',
+        dataLabel: '6GB',
+        dataUnit: '/ngày',
+        cycleDays: 30,
+        cycleLabel: '30 ngày',
+        price: 280000,
+        recommended: true,
+        featured: true,
+        cats: ['exclusive', 'data'],
+        tags: ['TikTok', 'YouTube'],
+        extraTags: 1,
+        benefits: [
+          '6GB Data tốc độ cao mỗi ngày (180GB / 30 ngày).',
+          'Miễn phí không giới hạn Data truy cập TikTok và YouTube.',
+          'Miễn phí xem TV360 gói Basic.',
+          'Ưu đãi độc quyền khi mua SIM trên Tammi.'
+        ],
+        note: 'Gói tự động gia hạn sau 30 ngày nếu tài khoản chính đủ số dư. Có thể hủy gia hạn bất cứ lúc nào qua ứng dụng.'
+      },
+      {
+        id: 'ST150K',
+        code: 'ST150K',
+        dataLabel: '3GB',
+        dataUnit: '/ngày',
+        cycleDays: 30,
+        cycleLabel: '30 ngày',
+        price: 150000,
+        recommended: true,
+        featured: false,
+        cats: ['data'],
+        tags: ['Data lớn', 'Giá tốt'],
+        extraTags: 0,
+        benefits: [
+          '3GB Data tốc độ cao mỗi ngày (90GB / 30 ngày).',
+          'Hết lưu lượng ngày tạm dừng truy cập, hôm sau cộng lại mới.',
+          'Phù hợp học tập, làm việc và lướt mạng xã hội hằng ngày.'
+        ],
+        note: 'Tự động gia hạn chu kỳ 30 ngày. Không phát sinh cước ngoài gói khi hết dung lượng.'
+      },
+      {
+        id: '12T5G135',
+        code: '12T5G135',
+        dataLabel: '4GB',
+        dataUnit: '/ngày',
+        cycleDays: 360,
+        cycleLabel: '12 tháng',
+        price: 1620000,
+        recommended: true,
+        featured: false,
+        cats: ['exclusive', 'combo', 'digital'],
+        tags: ['TV360', 'Thoại nội mạng'],
+        extraTags: 2,
+        benefits: [
+          '4GB Data 5G/ngày (tương đương 1.440GB / 12 tháng).',
+          'Miễn phí cuộc gọi nội mạng dưới 10 phút.',
+          'Miễn phí TV360 gói Standard và 20GB lưu trữ Mybox.',
+          'Tiết kiệm tương đương 2 tháng cước so với gia hạn lẻ.'
+        ],
+        note: 'Thanh toán 1 lần dùng trọn 12 tháng (360 ngày). Thích hợp cho người dùng ổn định lâu dài.'
+      },
+      {
+        id: '5GCOMBO200',
+        code: '5GCOMBO200',
+        dataLabel: '5GB',
+        dataUnit: '/ngày',
+        cycleDays: 30,
+        cycleLabel: '30 ngày',
+        price: 200000,
+        recommended: true,
+        featured: false,
+        cats: ['combo'],
+        tags: ['Thoại ngoại mạng', 'TV360'],
+        extraTags: 1,
+        benefits: [
+          '5GB Data tốc độ cao mỗi ngày.',
+          'Miễn phí 100 phút thoại ngoại mạng mỗi chu kỳ.',
+          'Miễn phí cuộc gọi nội mạng dưới 20 phút.',
+          'Tặng kèm gói TV360 Basic.'
+        ],
+        note: 'Lựa chọn cân bằng nhất giữa lưu lượng 5G và nhu cầu gọi điện hằng tháng.'
+      },
+      {
+        id: '3T5G135',
+        code: '3T5G135',
+        dataLabel: '4GB',
+        dataUnit: '/ngày',
+        cycleDays: 90,
+        cycleLabel: '90 ngày',
+        price: 405000,
+        recommended: false,
+        featured: false,
+        cats: ['exclusive', 'data', 'digital'],
+        tags: ['TV360', 'TikTok'],
+        extraTags: 0,
+        benefits: [
+          '4GB Data 5G tốc độ cao mỗi ngày trong 90 ngày.',
+          'Miễn phí truy cập TV360 và TikTok.',
+          'Không cần nhớ ngày gia hạn mỗi tháng.'
+        ],
+        note: 'Chu kỳ 3 tháng (90 ngày), gia hạn tự động khi hết hạn.'
+      },
+      {
+        id: '5GTAMMI6H',
+        code: '5GTAMMI6H',
+        dataLabel: '3GB',
+        dataUnit: ' / 6 giờ',
+        cycleDays: 0,
+        cycleLabel: '6 giờ',
+        price: 9000,
+        recommended: false,
+        featured: false,
+        subTypes: ['prepaid'],
+        cats: ['exclusive', 'data'],
+        tags: ['Ngắn hạn', 'Thoại nội mạng'],
+        extraTags: 1,
+        benefits: [
+          'Tổng 3GB Data tốc độ cao sử dụng trọn trong 6 giờ kể từ lúc kích hoạt.',
+          'Lưu ý: Đơn vị hiển thị đã được sửa đúng thành “3GB / 6 giờ” (không gây nhầm lẫn với gói ngày).',
+          'Không khuyến nghị làm gói chính khi mới mua SIM.'
+        ],
+        note: 'Gói ngắn hạn không tự động gia hạn. Phù hợp khi cần phát wifi/dùng gấp trong vài giờ.'
+      },
+      {
+        id: 'V150B',
+        code: 'V150B',
+        dataLabel: '4GB',
+        dataUnit: '/ngày',
+        cycleDays: 30,
+        cycleLabel: 'Tháng',
+        price: 150000,
+        recommended: true,
+        featured: true,
+        subTypes: ['postpaid'],
+        cats: ['exclusive', 'combo'],
+        tags: ['Thoại nội mạng', '80p ngoại mạng'],
+        extraTags: 1,
+        benefits: [
+          '4GB Data tốc độ cao mỗi ngày (120GB / tháng).',
+          'Miễn phí cuộc gọi nội mạng dưới 10 phút.',
+          'Miễn phí 80 phút thoại ngoại mạng mỗi tháng.',
+          'Thanh toán cước vào cuối tháng theo hóa đơn.'
+        ],
+        note: 'Gói trả sau cam kết tối thiểu 12 tháng. Cước phát sinh ngoài gói tính theo biểu phí hiện hành.'
+      },
+      {
+        id: 'V200B',
+        code: 'V200B',
+        dataLabel: '6GB',
+        dataUnit: '/ngày',
+        cycleDays: 30,
+        cycleLabel: 'Tháng',
+        price: 200000,
+        recommended: true,
+        featured: false,
+        subTypes: ['postpaid'],
+        cats: ['combo', 'data'],
+        tags: ['Thoại ngoại mạng', 'TV360'],
+        extraTags: 1,
+        benefits: [
+          '6GB Data 5G/ngày (180GB / tháng).',
+          'Miễn phí 150 phút gọi ngoại mạng và nội mạng < 20 phút.',
+          'Miễn phí xem TV360 gói Basic.'
+        ],
+        note: 'Gói trả sau linh hoạt, xuất hóa đơn điện tử VAT hàng tháng cho cá nhân & doanh nghiệp.'
+      },
+      {
+        id: '5G280S',
+        code: '5G280S',
+        dataLabel: '8GB',
+        dataUnit: '/ngày',
+        cycleDays: 30,
+        cycleLabel: 'Tháng',
+        price: 280000,
+        recommended: true,
+        featured: false,
+        subTypes: ['postpaid'],
+        cats: ['exclusive', 'data', 'digital'],
+        tags: ['TikTok', 'YouTube', 'TV360'],
+        extraTags: 2,
+        benefits: [
+          '8GB Data 5G siêu tốc mỗi ngày.',
+          'Không giới hạn Data TikTok, YouTube, TV360.',
+          'Miễn phí 200 phút gọi ngoại mạng mỗi tháng.'
+        ],
+        note: 'Phù hợp khách hàng doanh nhân / dùng data cường độ cao, thanh toán cuối kỳ.'
+      },
+      {
+        id: 'KID120',
+        code: 'KID120',
+        dataLabel: '2GB',
+        dataUnit: '/ngày',
+        cycleDays: 30,
+        cycleLabel: '30 ngày',
+        price: 120000,
+        recommended: true,
+        featured: true,
+        subTypes: ['kids'],
+        cats: ['exclusive', 'combo'],
+        tags: ['An toàn mạng', 'Gọi bố/mẹ 0đ'],
+        extraTags: 1,
+        benefits: [
+          '2GB Data học tập mỗi ngày, tự ngắt khi hết dung lượng (không phát sinh cước).',
+          'Miễn phí gọi nội mạng tới 2 số điện thoại của bố/mẹ.',
+          'Tự động chặn trang web độc hại và dịch vụ giá trị gia tăng.',
+          'Bố/mẹ theo dõi dung lượng và chi tiêu trực tiếp trên app.'
+        ],
+        note: 'Gói dành riêng cho SIM trẻ em 6–15 tuổi. Bố/mẹ đứng tên quản lý hợp đồng.'
+      },
+      {
+        id: 'KID80',
+        code: 'KID80',
+        dataLabel: '1GB',
+        dataUnit: '/ngày',
+        cycleDays: 30,
+        cycleLabel: '30 ngày',
+        price: 80000,
+        recommended: true,
+        featured: false,
+        subTypes: ['kids'],
+        cats: ['data'],
+        tags: ['Đồng hồ & ĐT', 'Chặn trừ tiền'],
+        extraTags: 0,
+        benefits: [
+          '1GB Data mỗi ngày — tối ưu cho đồng hồ định vị & liên lạc cơ bản.',
+          'Chặn đăng ký ngầm dịch vụ SMS/VAS.',
+          'Gọi nội mạng 30 phút miễn phí mỗi tháng.'
+        ],
+        note: 'Phù hợp nhất cho trẻ 6–10 tuổi dùng đồng hồ thông minh.'
+      },
+      {
+        id: 'KID150',
+        code: 'KID150',
+        dataLabel: '3GB',
+        dataUnit: '/ngày',
+        cycleDays: 30,
+        cycleLabel: '30 ngày',
+        price: 150000,
+        recommended: true,
+        featured: false,
+        subTypes: ['kids'],
+        cats: ['exclusive', 'data', 'digital'],
+        tags: ['Data học tập', 'An toàn mạng'],
+        extraTags: 1,
+        benefits: [
+          '3GB Data tốc độ cao mỗi ngày phục vụ học trực tuyến.',
+          'Miễn phí 50 phút gọi ngoại mạng + gọi bố/mẹ miễn phí.',
+          'Tặng tính năng giới hạn khung giờ truy cập Internet ban đêm.'
+        ],
+        note: 'Phù hợp cho học sinh cấp 2 (11–15 tuổi).'
+      }
+    ];
+
+    const VIETTEL_STORES = [
+      { id: 'st1', name: 'Cửa hàng Viettel Cầu Giấy', addr: '128 Cầu Giấy, P. Quan Hoa, Hà Nội', dist: '0.8 km', hours: '08:00 – 20:00' },
+      { id: 'st2', name: 'Cửa hàng Viettel Trần Thái Tông', addr: '45 Trần Thái Tông, Dịch Vọng Hậu', dist: '1.4 km', hours: '08:00 – 20:30' },
+      { id: 'st3', name: 'Cửa hàng Viettel Láng Hạ', addr: '101 Láng Hạ, Đống Đa, Hà Nội', dist: '2.6 km', hours: '08:00 – 21:00' }
+    ];
+
+    // ================= STATE =================
+    const state = {
+      flowMode: 'A', // 'A' (tách nhánh màn đầu) | 'B' (3 tab ngay trong Bước 1)
+      step: 0, // 0 = Entry screen (Flow A), 1 = Chọn số, 2 = Chọn gói, 3 = Xác nhận & TT, 4 = Hướng dẫn eKYC
+      sim: SIM_OPTIONS[0],
+      deliveryMethod: 'home', // 'home' | 'store'
+      selectedStore: VIETTEL_STORES[0],
+      autofilled: false,
+      ekycStep: 0, // 0 = hướng dẫn, 1..3 = đang mô phỏng, 4 = xong
+      simSearchQuery: '',
+      simCat: 'all', // 'all' | 'birth' | 'step' | 'lucky'
+      simMatchMode: 'contains', // 'contains' | 'ends'
+      subType: 'prepaid', // 'prepaid' | 'postpaid' | 'kids'
+      simType: 'eSIM', // 'eSIM' | 'SIM vật lý'
+      tab: 'recommended', // 'recommended' | 'custom'
+      cat: 'exclusive',
+      cycle: 'all', // 'all' | '30' | '90' | '360' | 'short'
+      sortPrice: 'default', // 'default' | 'asc' | 'desc'
+      searchOpen: false,
+      searchQuery: '',
+      selectedPkg: PACKAGES[0],
+      holdSeconds: 19 * 60 + 57,
+      sheetPkg: null,
+      timerPaused: false
+    };
+
+    // ================= UTILS =================
+    const formatVND = (n) => n.toLocaleString('vi-VN') + 'đ';
+    const formatTimer = (sec) => {
+      const s = Math.max(0, sec);
+      const m = String(Math.floor(s / 60)).padStart(2, '0');
+      const r = String(s % 60).padStart(2, '0');
+      return `${m}:${r}`;
+    };
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    // ================= TIMER =================
+    function updateTimerUI() {
+      const str = formatTimer(state.holdSeconds);
+      document.getElementById('holdTimerText').textContent = str;
+      document.getElementById('stickyTimerText').textContent = str;
+      document.getElementById('coTimer').textContent = str;
+
+      const pill = document.getElementById('holdPill');
+      if (state.holdSeconds <= 60) {
+        pill.classList.add('urgent');
+      } else {
+        pill.classList.remove('urgent');
+      }
+    }
+
+    setInterval(() => {
+      if (state.timerPaused) return;
+      if (state.holdSeconds > 0) {
+        state.holdSeconds -= 1;
+        updateTimerUI();
+        if (state.holdSeconds === 0) {
+          openExpiredModal();
+        }
+      }
+    }, 1000);
+
+    // ================= RENDER SIM INFO =================
+    const subTypeLabel = () => {
+      if (state.subType === 'kids') return 'Trẻ em (6–15t)';
+      return state.subType === 'prepaid' ? 'Trả trước' : 'Trả sau';
+    };
+    const activeSimPool = () => (state.subType === 'kids' ? KIDS_SIM_OPTIONS : SIM_OPTIONS);
+
+    function renderSimInfo() {
+      const subText = subTypeLabel();
+      const isKids = state.subType === 'kids';
+      document.getElementById('displaySimNumber').textContent = state.sim.formatted;
+      document.getElementById('stickySimNumber').textContent = state.sim.formatted;
+      document.getElementById('coSimNumber').textContent = state.sim.formatted;
+      document.getElementById('expiredSimNum').textContent = state.sim.formatted;
+
+      document.getElementById('displaySubType').textContent = subText;
+      document.getElementById('displaySimType').textContent = state.simType;
+      document.getElementById('stickySimType').textContent = `${subText} · ${state.simType}`;
+      document.getElementById('coSimType').textContent = isKids
+        ? `SIM cho con (6–15 tuổi) · ${state.simType}`
+        : `Thuê bao ${subText.toLowerCase()} · ${state.simType}`;
+
+      const chip = document.getElementById('simTypeChip');
+      chip.classList.toggle('esim', state.simType === 'eSIM');
+
+      // Flow A vs Flow B controls in Step 1
+      const seg = document.getElementById('subTypeSegmented');
+      const kidsBtn = document.getElementById('pickKidsBtn');
+      const kidsBanner = document.getElementById('kidsBanner');
+      const rescueLink = document.getElementById('kidsRescueLink');
+      const step1Heading = document.getElementById('step1Heading');
+      const simBirthChip = document.getElementById('simBirthChip');
+
+      if (state.flowMode === 'A') {
+        seg.classList.remove('three-col');
+        kidsBtn.classList.add('hidden');
+        seg.classList.toggle('hidden', isKids);
+        kidsBanner.classList.toggle('hidden', !isKids);
+        rescueLink.classList.toggle('hidden', isKids);
+        step1Heading.textContent = isKids ? 'Chọn số cho con' : 'Chọn số';
+      } else {
+        seg.classList.remove('hidden');
+        seg.classList.add('three-col');
+        kidsBtn.classList.remove('hidden');
+        kidsBanner.classList.toggle('hidden', !isKids);
+        rescueLink.classList.add('hidden');
+        step1Heading.textContent = 'Chọn số';
+      }
+
+      simBirthChip.textContent = isKids ? 'Năm sinh (2011–2020)' : 'SIM năm sinh';
+
+      document.getElementById('pickPrepaidBtn').classList.toggle('active', state.subType === 'prepaid');
+      document.getElementById('pickPostpaidBtn').classList.toggle('active', state.subType === 'postpaid');
+      document.getElementById('pickKidsBtn').classList.toggle('active', isKids);
+
+      // Update Step 3 form copy for Kids SIM
+      document.getElementById('contactCardTitle').textContent = isKids
+        ? 'Thông tin phụ huynh (đứng tên hợp đồng)'
+        : 'Thông tin người nhận';
+      document.getElementById('contactNameLabel').textContent = isKids
+        ? 'Họ và tên bố / mẹ'
+        : 'Họ và tên';
+      document.getElementById('childBirthField').classList.toggle('hidden', !isKids);
+
+      // Ẩn bộ lọc chu kỳ ngắn/dài khi là thuê bao trả sau hoặc trẻ em
+      const shortChip = document.querySelector('.filter-chip[data-cycle="short"]');
+      const c90Chip = document.querySelector('.filter-chip[data-cycle="90"]');
+      const c360Chip = document.querySelector('.filter-chip[data-cycle="360"]');
+      const hideExtraCycles = state.subType === 'postpaid' || isKids;
+      if (shortChip) shortChip.classList.toggle('hidden', hideExtraCycles);
+      if (c90Chip) c90Chip.classList.toggle('hidden', hideExtraCycles);
+      if (c360Chip) c360Chip.classList.toggle('hidden', hideExtraCycles);
+      if (hideExtraCycles && ['short', '90', '360'].includes(state.cycle)) {
+        state.cycle = 'all';
+        document.querySelectorAll('.filter-chip').forEach((el) => el.classList.toggle('active', el.dataset.cycle === 'all'));
+      }
+
+      const extraLabel = document.getElementById('contactExtraLabel');
+      const extraInput = document.getElementById('inputEmail');
+      const delivEsimWrap = document.getElementById('deliveryEsimWrap');
+      const delivPhysicalWrap = document.getElementById('deliveryPhysicalWrap');
+      if (state.simType === 'eSIM') {
+        extraLabel.textContent = 'Email nhận mã QR eSIM';
+        extraInput.type = 'email';
+        extraInput.placeholder = 'tenban@email.com';
+        if (delivEsimWrap) delivEsimWrap.classList.remove('hidden');
+        if (delivPhysicalWrap) delivPhysicalWrap.classList.add('hidden');
+      } else {
+        extraLabel.textContent = 'Email nhận hóa đơn (không bắt buộc)';
+        extraInput.type = 'email';
+        extraInput.placeholder = 'tenban@email.com';
+        if (delivEsimWrap) delivEsimWrap.classList.add('hidden');
+        if (delivPhysicalWrap) delivPhysicalWrap.classList.remove('hidden');
+      }
+      renderDeliveryOptions();
+
+      document.getElementById('pickEsimBtn').classList.toggle('active', state.simType === 'eSIM');
+      document.getElementById('pickPhysicalBtn').classList.toggle('active', state.simType !== 'eSIM');
+    }
+
+    function setSubType(nextType) {
+      if (state.subType === nextType) return;
+      const poolChanged = (state.subType === 'kids') !== (nextType === 'kids');
+      state.subType = nextType;
+
+      // Khi chuyển giữa kho đại trà và kho trẻ em -> reset số giữ sang kho mới để tránh lỗi
+      if (poolChanged) {
+        const pool = activeSimPool();
+        state.sim = pool[0];
+        state.simSearchQuery = '';
+        state.simCat = 'all';
+        const sInput = document.getElementById('simSearchInput');
+        if (sInput) sInput.value = '';
+        document.querySelectorAll('#simCatRow .filter-chip').forEach((c) => c.classList.toggle('active', c.dataset.simcat === 'all'));
+      }
+
+      // Chọn mặc định gói nổi bật phù hợp loại thuê bao mới
+      const matching = PACKAGES.filter((p) => (p.subTypes || ['prepaid']).includes(state.subType));
+      state.selectedPkg = matching.find((p) => p.featured) || matching[0] || null;
+      renderSimInfo();
+      renderSimPicker();
+      renderPackages();
+      if (state.step === 3) goToStep(3);
+      showToast(
+        poolChanged
+          ? `Đã chuyển sang kho số ${subTypeLabel()} (cập nhật lại số giữ)`
+          : `Đã chuyển sang thuê bao ${subTypeLabel()}`
+      );
+    }
+
+    function highlightFormattedPhone(formatted, digits) {
+      if (!digits) return formatted;
+      // Tìm vị trí khớp trong chuỗi chỉ gồm số
+      const raw = formatted.replace(/\s+/g, '');
+      const idx = state.simMatchMode === 'ends' ? raw.lastIndexOf(digits) : raw.indexOf(digits);
+      if (idx === -1) return formatted;
+      const start = idx;
+      const end = idx + digits.length;
+
+      let out = '';
+      let digitPos = 0;
+      let inMark = false;
+      for (let i = 0; i < formatted.length; i++) {
+        const ch = formatted[i];
+        if (ch === ' ') {
+          out += ch;
+          continue;
+        }
+        if (digitPos === start && !inMark) {
+          out += '<span class="sim-opt-hl">';
+          inMark = true;
+        }
+        out += ch;
+        digitPos++;
+        if (digitPos === end && inMark) {
+          out += '</span>';
+          inMark = false;
+        }
+      }
+      if (inMark) out += '</span>';
+      return out;
+    }
+
+    function renderSimPicker() {
+      const container = document.getElementById('simListContainer');
+      const rawQuery = state.simSearchQuery.trim();
+      const digitsOnly = rawQuery.replace(/\D/g, '');
+      const isSearching = rawQuery.length > 0;
+
+      // Chuyển đổi hàng chip filter giống mẫu tham khảo
+      document.getElementById('simCatRow').classList.toggle('hidden', isSearching);
+      document.getElementById('simMatchRow').classList.toggle('hidden', !isSearching);
+      document.getElementById('simSearchClear').classList.toggle('visible', isSearching);
+
+      const countEl = document.getElementById('simResultCount');
+      const pool = activeSimPool();
+      let list = pool;
+
+      if (isSearching) {
+        const labelVal = digitsOnly || rawQuery;
+        document.getElementById('matchContainsChip').textContent = `Có chứa ${labelVal}`;
+        document.getElementById('matchEndsChip').textContent = `Kết thúc bằng ${labelVal}`;
+        document.getElementById('matchContainsChip').classList.toggle('active', state.simMatchMode === 'contains');
+        document.getElementById('matchEndsChip').classList.toggle('active', state.simMatchMode === 'ends');
+
+        if (digitsOnly) {
+          list = pool.filter((s) =>
+            state.simMatchMode === 'ends' ? s.raw.endsWith(digitsOnly) : s.raw.includes(digitsOnly)
+          );
+        } else {
+          list = [];
+        }
+        countEl.classList.remove('hidden');
+        countEl.innerHTML = `Tìm thấy <strong>${list.length}</strong> số ${state.subType === 'kids' ? 'trẻ em' : 'đẹp'} theo ý bạn`;
+      } else {
+        countEl.classList.add('hidden');
+        if (state.simCat !== 'all') {
+          list = pool.filter((s) => s.cats.includes(state.simCat));
+        }
+      }
+
+      if (!list.length) {
+        container.innerHTML = `
+          <div class="empty-state" style="padding: 26px 16px;">
+            <p style="margin-top:0;">Không tìm thấy số phù hợp với “${rawQuery}”.</p>
+            <button type="button" class="reset-filter-btn" id="resetSimSearchBtn">Xem tất cả số</button>
+          </div>
+        `;
+        document.getElementById('resetSimSearchBtn').addEventListener('click', () => {
+          state.simSearchQuery = '';
+          state.simCat = 'all';
+          document.getElementById('simSearchInput').value = '';
+          document.querySelectorAll('#simCatRow .filter-chip').forEach((c) => c.classList.toggle('active', c.dataset.simcat === 'all'));
+          renderSimPicker();
+        });
+        return;
+      }
+
+      container.innerHTML = list.map((opt) => `
+        <div class="sim-option ${opt.raw === state.sim.raw ? 'active' : ''}" data-sim="${opt.raw}">
+          <span class="sim-opt-number">${isSearching ? highlightFormattedPhone(opt.formatted, digitsOnly) : opt.formatted}</span>
+          <span class="sim-opt-price">${formatVND(opt.price)}</span>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.sim-option').forEach((el) => {
+        el.addEventListener('click', () => {
+          const found = activeSimPool().find((s) => s.raw === el.dataset.sim);
+          if (found) {
+            state.sim = found;
+            renderSimInfo();
+            renderSimPicker();
+            goToStep(2);
+            showToast(`Đã giữ số ${found.formatted} · ${subTypeLabel()} · ${state.simType}`);
+          }
+        });
+      });
+    }
+
+    // ================= RENDER PACKAGES =================
+    function getFilteredPackages() {
+      const q = state.searchQuery.trim().toLowerCase();
+      let list = PACKAGES.filter((pkg) => {
+        const pkgSubTypes = pkg.subTypes || ['prepaid'];
+        if (!pkgSubTypes.includes(state.subType)) return false;
+        if (q) {
+          const hay = `${pkg.code} ${pkg.dataLabel} ${pkg.cycleLabel} ${pkg.tags.join(' ')} ${pkg.benefits.join(' ')}`.toLowerCase();
+          return hay.includes(q);
+        }
+        if (state.tab === 'recommended') {
+          return pkg.recommended;
+        }
+        const matchCat = pkg.cats.includes(state.cat);
+        let matchCycle = true;
+        if (state.cycle === '30') matchCycle = pkg.cycleDays === 30;
+        if (state.cycle === '90') matchCycle = pkg.cycleDays === 90;
+        if (state.cycle === '360') matchCycle = pkg.cycleDays === 360;
+        if (state.cycle === 'short') matchCycle = pkg.cycleDays === 0;
+        return matchCat && matchCycle;
+      });
+
+      if (state.tab === 'custom' && !q) {
+        if (state.sortPrice === 'asc') list = [...list].sort((a, b) => a.price - b.price);
+        if (state.sortPrice === 'desc') list = [...list].sort((a, b) => b.price - a.price);
+      }
+
+      return list;
+    }
+
+    function createPkgCardHTML(pkg) {
+      const isSelected = state.selectedPkg && state.selectedPkg.id === pkg.id;
+      const tagsHTML = pkg.tags.map((t) => `<span class="perk-tag">${t}</span>`).join('') +
+        (pkg.extraTags > 0 ? `<span class="perk-tag more">+${pkg.extraTags}</span>` : '');
+
+      const cardInner = `
+        <article class="pkg-card ${isSelected ? 'selected-pkg' : ''}" data-pkg-id="${pkg.id}">
+          <div class="pkg-top">
+            <span class="pkg-code">${pkg.code}</span>
+            <button type="button" class="pkg-detail-link" data-detail-id="${pkg.id}">Xem chi tiết ›</button>
+          </div>
+          <div class="pkg-main-row">
+            <div class="pkg-data-group">
+              <span class="pkg-data">${pkg.dataLabel}<small>${pkg.dataUnit}</small></span>
+              <span class="pkg-cycle">${pkg.cycleLabel}</span>
+            </div>
+            <span class="pkg-price">${formatVND(pkg.price)}</span>
+          </div>
+          <div class="pkg-bottom">
+            <div class="perk-tags">${tagsHTML}</div>
+            <button type="button" class="select-btn" data-select-id="${pkg.id}">Chọn</button>
+          </div>
+        </article>
+      `;
+
+      if (pkg.featured && state.tab === 'recommended' && !state.searchQuery.trim()) {
+        return `
+          <div class="featured-wrapper">
+            <div class="featured-ribbon">
+              <span class="featured-ribbon-left">★ Lựa chọn tốt nhất</span>
+              <span class="featured-pill-tag">Phổ biến cho SIM mới</span>
+            </div>
+            ${cardInner}
+          </div>
+        `;
+      }
+      return cardInner;
+    }
+
+    function renderPackages() {
+      const listEl = document.getElementById('pkgList');
+      const items = getFilteredPackages();
+
+      if (!items.length) {
+        listEl.innerHTML = `
+          <div class="empty-state">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            <p>Không tìm thấy gói cước phù hợp với bộ lọc hiện tại.</p>
+            <button class="reset-filter-btn" id="resetFilterBtn">Xóa bộ lọc</button>
+          </div>
+        `;
+        document.getElementById('resetFilterBtn').addEventListener('click', () => {
+          state.searchQuery = '';
+          state.cycle = 'all';
+          state.sortPrice = 'default';
+          document.getElementById('searchInput').value = '';
+          document.getElementById('searchClearBtn').classList.remove('visible');
+          updateSortButton();
+          document.querySelectorAll('.filter-chip').forEach((c) => c.classList.toggle('active', c.dataset.cycle === 'all'));
+          renderPackages();
+        });
+        return;
+      }
+
+      listEl.innerHTML = items.map(createPkgCardHTML).join('');
+
+      listEl.querySelectorAll('.pkg-card').forEach((card) => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.select-btn')) return;
+          const pkg = PACKAGES.find((p) => p.id === card.dataset.pkgId);
+          if (pkg) openDetailSheet(pkg);
+        });
+      });
+
+      listEl.querySelectorAll('.select-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const pkg = PACKAGES.find((p) => p.id === btn.dataset.selectId);
+          if (pkg) selectPackageAndProceed(pkg);
+        });
+      });
+    }
+
+    function selectPackageAndProceed(pkg) {
+      state.selectedPkg = pkg;
+      renderPackages();
+      goToStep(3);
+      if (pkg) {
+        showToast(`Đã chọn gói ${pkg.code}`);
+      } else {
+        showToast('Chỉ mua SIM, chưa chọn gói cước');
+      }
+    }
+
+    function renderDeliveryOptions() {
+      const homeBtn = document.getElementById('delivHomeBtn');
+      const storeBtn = document.getElementById('delivStoreBtn');
+      if (!homeBtn || !storeBtn) return;
+      homeBtn.classList.toggle('active', state.deliveryMethod === 'home');
+      storeBtn.classList.toggle('active', state.deliveryMethod === 'store');
+      document.getElementById('delivHomeFields').classList.toggle('hidden', state.deliveryMethod !== 'home');
+      document.getElementById('delivStoreFields').classList.toggle('hidden', state.deliveryMethod !== 'store');
+
+      const container = document.getElementById('storeListContainer');
+      container.innerHTML = VIETTEL_STORES.map((st) => `
+        <div class="store-card ${st.id === state.selectedStore.id ? 'active' : ''}" data-store-id="${st.id}">
+          <div>
+            <div class="store-name">${st.name}</div>
+            <div class="store-meta">${st.addr}<br />Giờ mở cửa: ${st.hours}</div>
+          </div>
+          <span class="store-dist">${st.dist}</span>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.store-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const found = VIETTEL_STORES.find((s) => s.id === card.dataset.storeId);
+          if (found) {
+            state.selectedStore = found;
+            renderDeliveryOptions();
+          }
+        });
+      });
+    }
+
+    function renderEkycView() {
+      const isKids = state.subType === 'kids';
+      document.getElementById('ekycSimNum').textContent = `${state.sim.formatted} (${subTypeLabel()})`;
+      const deliveryText =
+        state.simType === 'eSIM'
+          ? 'Nhận QR eSIM qua Email & App'
+          : state.deliveryMethod === 'home'
+            ? 'Giao tận nơi (1–2 ngày)'
+            : `Tại ${state.selectedStore.name}`;
+      document.getElementById('ekycDeliveryLabel').textContent = deliveryText;
+      document.getElementById('ekycKidsNote').classList.toggle('hidden', !isKids);
+      document.getElementById('ekycStep3Desc').textContent =
+        state.simType === 'eSIM'
+          ? 'Xác nhận OTP, nhận mã QR eSIM và kích hoạt dùng ngay.'
+          : state.deliveryMethod === 'home'
+            ? 'Xác nhận OTP để Viettel gửi SIM về địa chỉ đã đặt.'
+            : 'Xác nhận OTP, mang CCCD tới cửa hàng đã chọn để nhận SIM.';
+
+      [1, 2, 3].forEach((n) => {
+        const dot = document.getElementById(`ekycDot${n}`);
+        dot.classList.remove('active', 'done');
+        if (state.ekycStep > n) {
+          dot.classList.add('done');
+          dot.textContent = '✓';
+        } else if (state.ekycStep === n) {
+          dot.classList.add('active');
+          dot.textContent = String(n);
+        } else {
+          dot.textContent = String(n);
+        }
+      });
+
+      const simBox = document.getElementById('ekycSimBox');
+      const startBtn = document.getElementById('startEkycBtn');
+      const laterBtn = document.getElementById('laterEkycBtn');
+
+      if (state.ekycStep === 0) {
+        simBox.classList.add('hidden');
+        startBtn.classList.remove('hidden');
+        startBtn.textContent = 'Bắt đầu eKYC ngay';
+        laterBtn.textContent = 'Để sau, hoàn tất khi nhận SIM';
+      } else if (state.ekycStep >= 1 && state.ekycStep <= 3) {
+        simBox.classList.remove('hidden');
+        startBtn.classList.add('hidden');
+        const map = {
+          1: {
+            t: 'Bước 1/3: Chụp CCCD gắn chip',
+            d: isKids
+              ? 'Đặt mặt trước CCCD của bố/mẹ vào giữa khung hình.'
+              : 'Đặt mặt trước & mặt sau CCCD vào giữa khung hình.',
+            b: 'Đã chụp CCCD → Tiếp tục'
+          },
+          2: {
+            t: 'Bước 2/3: Xác thực khuôn mặt',
+            d: 'Nhìn thẳng camera trong 2 giây để hệ thống đối chiếu.',
+            b: 'Xác thực thành công → Tiếp tục'
+          },
+          3: {
+            t: 'Bước 3/3: Ký hợp đồng điện tử',
+            d: 'Nhập OTP gửi về số liên hệ để hoàn tất kích hoạt.',
+            b: 'Xác nhận OTP & hoàn tất'
+          }
+        };
+        document.getElementById('ekycSimTitle').textContent = map[state.ekycStep].t;
+        document.getElementById('ekycSimDesc').textContent = map[state.ekycStep].d;
+        document.getElementById('ekycNextActionBtn').textContent = map[state.ekycStep].b;
+        laterBtn.textContent = 'Tạm dừng, hoàn tất sau';
+      } else {
+        simBox.classList.remove('hidden');
+        startBtn.classList.add('hidden');
+        document.getElementById('ekycSimTitle').textContent = '✓ Hoàn tất xác thực eKYC!';
+        document.getElementById('ekycSimDesc').textContent =
+          state.simType === 'eSIM'
+            ? 'Mã QR eSIM đã sẵn sàng trong Email và ứng dụng.'
+            : 'Hợp đồng đã kích hoạt. SIM sẽ sẵn sàng theo hình thức nhận bạn đã chọn.';
+        document.getElementById('ekycNextActionBtn').textContent = 'Về màn hình bắt đầu';
+        laterBtn.textContent = 'Xem lại đơn hàng';
+      }
+    }
+
+    // ================= NAVIGATION =================
+    function goToStep(stepNum) {
+      state.step = stepNum;
+      const isEntry = stepNum === 0;
+      const isEkyc = stepNum === 4;
+      document.getElementById('viewEntry').classList.toggle('hidden', !isEntry);
+      document.getElementById('viewStep1').classList.toggle('hidden', stepNum !== 1);
+      document.getElementById('viewStep2').classList.toggle('hidden', stepNum !== 2);
+      document.getElementById('viewStep3').classList.toggle('hidden', stepNum !== 3);
+      document.getElementById('viewEkyc').classList.toggle('hidden', !isEkyc);
+      document.getElementById('checkoutFooter').classList.toggle('hidden', stepNum !== 3);
+      document.getElementById('homeBar').classList.toggle('white', stepNum === 3);
+      document.querySelector('.stepper').classList.toggle('hidden', isEntry || isEkyc);
+      if (isEkyc) renderEkycView();
+
+      // Reset sticky bar when leaving Step 2
+      if (stepNum !== 2) {
+        document.getElementById('stickySimBar').classList.remove('visible');
+      }
+
+      const line = document.getElementById('stepProgressLine');
+      if (stepNum === 1) line.style.width = '0%';
+      if (stepNum === 2) line.style.width = '50%';
+      if (stepNum === 3) line.style.width = 'calc(100% - 112px)';
+
+      [1, 2, 3].forEach((i) => {
+        const btn = document.getElementById(`stepBtn${i}`);
+        const dot = document.getElementById(`stepDot${i}`);
+        btn.classList.remove('active', 'done');
+        if (i < stepNum) {
+          btn.classList.add('done');
+          dot.textContent = '✓';
+        } else if (i === stepNum) {
+          btn.classList.add('active');
+          dot.textContent = String(i);
+        } else {
+          dot.textContent = String(i);
+        }
+      });
+
+      if (stepNum === 3) {
+        const pkg = state.selectedPkg;
+        const simFee = state.sim.price || 50000;
+        const pkgPrice = pkg ? pkg.price : 0;
+        const total = simFee + pkgPrice;
+        document.getElementById('coSimFee').textContent = formatVND(simFee);
+        document.getElementById('coPkgName').textContent = pkg ? `${pkg.code} (${pkg.cycleLabel})` : 'Không kèm gói cước';
+        document.getElementById('coPkgPrice').textContent = pkg ? formatVND(pkg.price) : '0đ';
+        document.getElementById('coTotal').textContent = formatVND(total);
+        document.getElementById('submitOrderBtn').textContent = `Thanh toán ngay · ${formatVND(total)}`;
+      }
+    }
+
+    // ================= BOTTOM SHEET =================
+    function openDetailSheet(pkg) {
+      state.sheetPkg = pkg;
+      document.getElementById('sheetCode').textContent = pkg.code;
+      document.getElementById('sheetTitle').textContent = `${pkg.dataLabel}${pkg.dataUnit} · ${pkg.cycleLabel}`;
+      document.getElementById('sheetPrice').textContent = formatVND(pkg.price);
+      document.getElementById('sheetBenefits').innerHTML = pkg.benefits
+        .map((b) => `<li><span class="benefit-check">✓</span><span>${b}</span></li>`)
+        .join('');
+      document.getElementById('sheetNote').textContent = pkg.note;
+      document.getElementById('detailOverlay').classList.add('open');
+    }
+
+    function closeDetailSheet() {
+      document.getElementById('detailOverlay').classList.remove('open');
+    }
+
+    function openExpiredModal() {
+      state.timerPaused = true;
+      document.getElementById('expiredOverlay').classList.add('open');
+    }
+
+    function updateSortButton() {
+      const btn = document.getElementById('sortPriceBtn');
+      if (state.sortPrice === 'default') {
+        btn.textContent = 'Giá ↕';
+        btn.classList.remove('active');
+      } else if (state.sortPrice === 'asc') {
+        btn.textContent = 'Giá: Thấp → Cao';
+        btn.classList.add('active');
+      } else {
+        btn.textContent = 'Giá: Cao → Thấp';
+        btn.classList.add('active');
+      }
+    }
+
+    function switchTab(tab) {
+      state.tab = tab;
+      document.getElementById('tabRecommended').classList.toggle('active', tab === 'recommended');
+      document.getElementById('tabCustom').classList.toggle('active', tab === 'custom');
+      document.getElementById('customControls').classList.toggle('hidden', tab !== 'custom');
+      renderPackages();
+    }
+
+    // ================= EVENTS =================
+    document.getElementById('stepBtn1').addEventListener('click', () => goToStep(1));
+    document.getElementById('stepBtn2').addEventListener('click', () => goToStep(2));
+    document.getElementById('stepBtn3').addEventListener('click', () => goToStep(3));
+
+    document.getElementById('btnBack').addEventListener('click', () => {
+      if (state.step === 1 && state.flowMode === 'A') goToStep(0);
+      else if (state.step > 1) goToStep(state.step - 1);
+      else showToast('Bạn đang ở màn hình đầu tiên');
+    });
+    document.getElementById('btnSupport').addEventListener('click', () => {
+      showToast('Kết nối tổng đài CSKH 1800 8098 (miễn phí)');
+    });
+
+    // Entry screen (Flow A)
+    document.getElementById('entryStandardBtn').addEventListener('click', () => {
+      if (state.subType === 'kids') setSubType('prepaid');
+      goToStep(1);
+    });
+    document.getElementById('entryKidsBtn').addEventListener('click', () => {
+      setSubType('kids');
+      goToStep(1);
+    });
+    document.getElementById('kidsRescueLink').addEventListener('click', () => {
+      setSubType('kids');
+    });
+
+    document.getElementById('pickPrepaidBtn').addEventListener('click', () => setSubType('prepaid'));
+    document.getElementById('pickPostpaidBtn').addEventListener('click', () => setSubType('postpaid'));
+    document.getElementById('pickKidsBtn').addEventListener('click', () => setSubType('kids'));
+    document.getElementById('subTypeChip').addEventListener('click', () => {
+      const order = ['prepaid', 'postpaid', 'kids'];
+      setSubType(order[(order.indexOf(state.subType) + 1) % order.length]);
+    });
+    document.getElementById('pickEsimBtn').addEventListener('click', () => {
+      state.simType = 'eSIM';
+      renderSimInfo();
+    });
+    document.getElementById('pickPhysicalBtn').addEventListener('click', () => {
+      state.simType = 'SIM vật lý';
+      renderSimInfo();
+    });
+
+    // Step 1: Search & Filter SIM numbers
+    const simSearchInput = document.getElementById('simSearchInput');
+    simSearchInput.addEventListener('input', (e) => {
+      state.simSearchQuery = e.target.value;
+      renderSimPicker();
+    });
+    document.getElementById('simSearchClear').addEventListener('click', () => {
+      state.simSearchQuery = '';
+      simSearchInput.value = '';
+      simSearchInput.focus();
+      renderSimPicker();
+    });
+    document.querySelectorAll('#simCatRow .filter-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        state.simCat = chip.dataset.simcat;
+        document.querySelectorAll('#simCatRow .filter-chip').forEach((c) => c.classList.toggle('active', c === chip));
+        renderSimPicker();
+      });
+    });
+    document.querySelectorAll('#simMatchRow .filter-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        state.simMatchMode = chip.dataset.match;
+        renderSimPicker();
+      });
+    });
+    document.getElementById('simTypeChip').addEventListener('click', () => {
+      state.simType = state.simType === 'eSIM' ? 'SIM vật lý' : 'eSIM';
+      renderSimInfo();
+      showToast(`Đã đổi sang ${state.simType}`);
+    });
+
+    // Search
+    const searchToggleBtn = document.getElementById('searchToggleBtn');
+    const searchBarWrap = document.getElementById('searchBarWrap');
+    const searchInput = document.getElementById('searchInput');
+    const searchClearBtn = document.getElementById('searchClearBtn');
+
+    searchToggleBtn.addEventListener('click', () => {
+      state.searchOpen = !state.searchOpen;
+      searchToggleBtn.classList.toggle('active', state.searchOpen);
+      searchBarWrap.classList.toggle('open', state.searchOpen);
+      if (state.searchOpen) {
+        setTimeout(() => searchInput.focus(), 50);
+      } else {
+        state.searchQuery = '';
+        searchInput.value = '';
+        searchClearBtn.classList.remove('visible');
+        renderPackages();
+      }
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      searchClearBtn.classList.toggle('visible', state.searchQuery.length > 0);
+      renderPackages();
+    });
+
+    searchClearBtn.addEventListener('click', () => {
+      state.searchQuery = '';
+      searchInput.value = '';
+      searchClearBtn.classList.remove('visible');
+      searchInput.focus();
+      renderPackages();
+    });
+
+    // Tabs
+    document.getElementById('tabRecommended').addEventListener('click', () => switchTab('recommended'));
+    document.getElementById('tabCustom').addEventListener('click', () => switchTab('custom'));
+
+    // Category icons
+    document.querySelectorAll('.cat-item').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.cat = btn.dataset.cat;
+        document.querySelectorAll('.cat-item').forEach((el) => el.classList.toggle('active', el === btn));
+        renderPackages();
+      });
+    });
+
+    // Sort price cycle
+    document.getElementById('sortPriceBtn').addEventListener('click', () => {
+      const order = ['default', 'asc', 'desc'];
+      state.sortPrice = order[(order.indexOf(state.sortPrice) + 1) % order.length];
+      updateSortButton();
+      renderPackages();
+    });
+
+    // Cycle chips
+    document.querySelectorAll('.filter-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        state.cycle = chip.dataset.cycle;
+        document.querySelectorAll('.filter-chip').forEach((el) => el.classList.toggle('active', el === chip));
+        renderPackages();
+      });
+    });
+
+    // Skip package
+    document.getElementById('skipPkgBtn').addEventListener('click', () => {
+      selectPackageAndProceed(null);
+    });
+
+    // Step 3 edit links
+    document.getElementById('editSimBtn').addEventListener('click', () => goToStep(1));
+    document.getElementById('editPkgBtn').addEventListener('click', () => goToStep(2));
+
+    // Sticky bar on scroll
+    const viewStep2 = document.getElementById('viewStep2');
+    const stickySimBar = document.getElementById('stickySimBar');
+    viewStep2.addEventListener('scroll', () => {
+      if (state.step !== 2) return;
+      stickySimBar.classList.toggle('visible', viewStep2.scrollTop > 76);
+    });
+
+    // Bottom sheet controls
+    document.getElementById('closeSheetBtn').addEventListener('click', closeDetailSheet);
+    document.getElementById('detailOverlay').addEventListener('click', (e) => {
+      if (e.target.id === 'detailOverlay') closeDetailSheet();
+    });
+    document.getElementById('sheetSelectBtn').addEventListener('click', () => {
+      closeDetailSheet();
+      if (state.sheetPkg) selectPackageAndProceed(state.sheetPkg);
+    });
+
+    // Expired modal
+    document.getElementById('extendHoldBtn').addEventListener('click', () => {
+      state.holdSeconds = 15 * 60;
+      state.timerPaused = false;
+      updateTimerUI();
+      document.getElementById('expiredOverlay').classList.remove('open');
+      showToast('Đã gia hạn giữ số thêm 15 phút');
+    });
+    document.getElementById('pickAnotherSimBtn').addEventListener('click', () => {
+      state.holdSeconds = 20 * 60;
+      state.timerPaused = false;
+      updateTimerUI();
+      document.getElementById('expiredOverlay').classList.remove('open');
+      goToStep(1);
+      showToast('Vui lòng chọn số mới — gói cước vẫn được giữ');
+    });
+
+    // Delivery method toggles (Physical SIM)
+    document.getElementById('delivHomeBtn').addEventListener('click', () => {
+      state.deliveryMethod = 'home';
+      renderDeliveryOptions();
+    });
+    document.getElementById('delivStoreBtn').addEventListener('click', () => {
+      state.deliveryMethod = 'store';
+      renderDeliveryOptions();
+    });
+
+    // Autofill saved profile (My Viettel)
+    document.getElementById('autofillBtn').addEventListener('click', () => {
+      state.autofilled = !state.autofilled;
+      const btn = document.getElementById('autofillBtn');
+      if (state.autofilled) {
+        document.getElementById('inputName').value = 'Nguyễn Minh Anh';
+        document.getElementById('inputPhone').value = '0988 123 456';
+        document.getElementById('inputEmail').value = 'minhanh@viettelmail.vn';
+        const addrInput = document.getElementById('inputAddress');
+        if (addrInput) addrInput.value = 'Số 12 ngõ 45 Trần Thái Tông, Cầu Giấy, Hà Nội';
+        const childInput = document.getElementById('inputChildBirth');
+        if (childInput && state.subType === 'kids') childInput.value = '2015';
+        btn.textContent = 'Đã điền ✓';
+        btn.classList.add('applied');
+        showToast('Đã tự điền thông tin từ tài khoản My Viettel');
+      } else {
+        document.getElementById('inputName').value = '';
+        document.getElementById('inputPhone').value = '';
+        document.getElementById('inputEmail').value = '';
+        const addrInput = document.getElementById('inputAddress');
+        if (addrInput) addrInput.value = '';
+        const childInput = document.getElementById('inputChildBirth');
+        if (childInput) childInput.value = '';
+        btn.textContent = 'Dùng ngay';
+        btn.classList.remove('applied');
+        showToast('Đã xóa thông tin tự điền');
+      }
+    });
+
+    // Submit order -> Post-order eKYC guide screen
+    document.getElementById('submitOrderBtn').addEventListener('click', () => {
+      state.ekycStep = 0;
+      goToStep(4);
+      showToast('Đặt mua thành công — vui lòng hoàn thành eKYC');
+    });
+
+    // eKYC mini simulation buttons
+    document.getElementById('startEkycBtn').addEventListener('click', () => {
+      state.ekycStep = 1;
+      renderEkycView();
+    });
+    document.getElementById('ekycNextActionBtn').addEventListener('click', () => {
+      if (state.ekycStep < 4) {
+        state.ekycStep += 1;
+        renderEkycView();
+        if (state.ekycStep === 4) showToast('Xác thực eKYC thành công!');
+      } else {
+        state.ekycStep = 0;
+        goToStep(state.flowMode === 'A' ? 0 : 1);
+      }
+    });
+    document.getElementById('laterEkycBtn').addEventListener('click', () => {
+      if (state.ekycStep === 4) {
+        goToStep(3);
+      } else {
+        showToast('Đã lưu trạng thái — bạn có thể eKYC sau trong Đơn hàng');
+        goToStep(state.flowMode === 'A' ? 0 : 1);
+      }
+    });
+    document.getElementById('resetProtoBtn').addEventListener('click', () => {
+      document.getElementById('successOverlay').classList.remove('open');
+      state.holdSeconds = 19 * 60 + 57;
+      state.timerPaused = false;
+      updateTimerUI();
+      goToStep(2);
+    });
+
+    // Side panel quick test triggers
+    document.getElementById('demoTabCustom').addEventListener('click', () => {
+      goToStep(2);
+      switchTab('custom');
+    });
+    document.getElementById('demoOpenSearch').addEventListener('click', () => {
+      goToStep(2);
+      state.searchOpen = true;
+      searchToggleBtn.classList.add('active');
+      searchBarWrap.classList.add('open');
+      searchInput.value = 'ST150K';
+      state.searchQuery = 'ST150K';
+      searchClearBtn.classList.add('visible');
+      renderPackages();
+    });
+    document.getElementById('demoOpenSheet').addEventListener('click', () => {
+      goToStep(2);
+      openDetailSheet(PACKAGES[0]);
+    });
+    document.getElementById('demoUrgent').addEventListener('click', () => {
+      state.holdSeconds = 45;
+      state.timerPaused = false;
+      updateTimerUI();
+      goToStep(2);
+      showToast('Đồng hồ còn dưới 1 phút (trạng thái khẩn)');
+    });
+    document.getElementById('demoExpire').addEventListener('click', () => {
+      openExpiredModal();
+    });
+    document.getElementById('demoToggleEsim').addEventListener('click', () => {
+      state.simType = state.simType === 'eSIM' ? 'SIM vật lý' : 'eSIM';
+      renderSimInfo();
+      showToast(`Đã đổi sang ${state.simType}`);
+    });
+    document.getElementById('demoToggleSubType').addEventListener('click', () => {
+      const order = ['prepaid', 'postpaid', 'kids'];
+      setSubType(order[(order.indexOf(state.subType) + 1) % order.length]);
+    });
+    document.getElementById('demoSearchSim0989').addEventListener('click', () => {
+      goToStep(1);
+      state.simSearchQuery = '0989';
+      state.simMatchMode = 'contains';
+      simSearchInput.value = '0989';
+      renderSimPicker();
+    });
+    document.getElementById('demoOpenEkyc').addEventListener('click', () => {
+      state.ekycStep = 0;
+      goToStep(4);
+    });
+
+    // Switch between Flow A and Flow B
+    function setFlowMode(mode) {
+      state.flowMode = mode;
+      document.getElementById('modeFlowABtn').classList.toggle('active', mode === 'A');
+      document.getElementById('modeFlowBBtn').classList.toggle('active', mode === 'B');
+      document.getElementById('flowModeDesc').innerHTML =
+        mode === 'A'
+          ? 'Tách rõ <strong>SIM cá nhân</strong> và <strong>SIM cho con (6–15 tuổi)</strong> ngay trước khi vào chọn số để không trộn lẫn kho số đại trà.'
+          : 'Vào thẳng Bước 1 với <strong>3 tab: Trả trước | Trả sau | Cho con</strong>. Khi đổi sang tab Cho con sẽ tự đổi kho số và gói cước.';
+      renderSimInfo();
+      renderSimPicker();
+      if (mode === 'A') {
+        goToStep(0);
+      } else {
+        goToStep(1);
+      }
+    }
+    document.getElementById('modeFlowABtn').addEventListener('click', () => setFlowMode('A'));
+    document.getElementById('modeFlowBBtn').addEventListener('click', () => setFlowMode('B'));
+
+    // ================= INIT =================
+    renderSimInfo();
+    renderSimPicker();
+    renderPackages();
+    updateTimerUI();
+    goToStep(0);
+  </script>
+</body>
+</html>

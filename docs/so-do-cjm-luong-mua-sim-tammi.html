@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sơ đồ CJM — Luồng Mua SIM (Tammi)</title>
+  <style>
+    @page {
+      size: 424mm 264mm;
+      margin: 0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1600px;
+      height: 995px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      background: #F8FAFC;
+      color: #0F172A;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      overflow: hidden;
+    }
+    .canvas {
+      position: relative;
+      width: 1600px;
+      height: 990px;
+      background: #F8FAFC;
+      padding: 16px 24px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    /* Header */
+    .header {
+      background: #0F172A;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .header-left h1 {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 3px;
+    }
+    .header-left p {
+      font-size: 12px;
+      color: #CBD5E1;
+    }
+    .stats {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .stat-pill {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 10px;
+      padding: 7px 14px;
+      text-align: center;
+      min-width: 96px;
+    }
+    .stat-pill strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.15;
+    }
+    .stat-pill span {
+      font-size: 10px;
+      color: #CBD5E1;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+    .stat-pill.accent {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(52, 211, 153, 0.55);
+    }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 7px 16px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #334155;
+      flex-shrink: 0;
+    }
+    .lg-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .swatch {
+      width: 13px;
+      height: 13px;
+      border-radius: 4px;
+      border: 1.5px solid transparent;
+      flex-shrink: 0;
+    }
+    .sw-start { background: #E0F2FE; border-color: #0284C7; }
+    .sw-select { background: #EFF6FF; border-color: #2563EB; }
+    .sw-kid { background: #ECFDF5; border-color: #059669; }
+    .sw-order { background: #F3E8FF; border-color: #7C3AED; }
+    .sw-pay { background: #FEF3C7; border-color: #D97706; }
+    .sw-risk { background: #FEE2E2; border-color: #DC2626; border-style: dashed; }
+    .sw-done { background: #DCFCE7; border-color: #16A34A; }
+    .sw-post { background: #F1F5F9; border-color: #64748B; }
+    .sw-note { background: #FEF9C3; border-color: #CA8A04; }
+
+    /* Main Stage */
+    .board {
+      position: relative;
+      display: grid;
+      grid-template-columns: 420px 350px 376px 344px;
+      gap: 20px;
+      padding-top: 26px;
+      padding-bottom: 14px;
+      height: 700px;
+      flex-shrink: 0;
+    }
+
+    /* SVG overlay for cross-column arrows */
+    svg.arrows {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .col {
+      position: relative;
+      border-radius: 14px;
+      padding: 12px 12px 10px;
+      display: flex;
+      flex-direction: column;
+      border: 1.5px solid #CBD5E1;
+      z-index: 1;
+    }
+    .col-1 { background: #F8FBFF; border-color: #93C5FD; }
+    .col-2 { background: #FAF7FF; border-color: #C4B5FD; }
+    .col-3 { background: #FFFBF5; border-color: #FDBA74; }
+    .col-4 { background: #F4FDF7; border-color: #86EFAC; }
+
+    .col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1.5px solid rgba(15,23,42,0.08);
+    }
+    .col-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0F172A;
+    }
+    .col-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid rgba(15,23,42,0.12);
+      color: #334155;
+      white-space: nowrap;
+    }
+    .col-3 .col-badge {
+      background: #FEE2E2;
+      border-color: #FCA5A5;
+      color: #991B1B;
+    }
+
+    .col-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      position: relative;
+    }
+
+    /* Nodes */
+    .node {
+      border-radius: 10px;
+      padding: 8px 10px;
+      border: 1.5px solid;
+      position: relative;
+      text-align: center;
+      background: #FFFFFF;
+      box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+    }
+    .node .title {
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.25;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .node .sub {
+      font-size: 10.2px;
+      line-height: 1.32;
+      margin-top: 2px;
+      font-weight: 500;
+    }
+    .step-tag {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.08);
+      color: inherit;
+      white-space: nowrap;
+    }
+
+    .n-start { background: #E0F2FE; border-color: #0284C7; color: #0C4A6E; border-radius: 999px; padding: 7px 12px; }
+    .n-select { background: #EFF6FF; border-color: #2563EB; color: #1E3A8A; }
+    .n-decision {
+      background: #EFF6FF;
+      border-color: #2563EB;
+      color: #1E3A8A;
+      border-style: solid;
+      border-width: 2px;
+    }
+    .n-kid { background: #ECFDF5; border-color: #059669; border-width: 2px; color: #064E3B; }
+    .n-order { background: #F3E8FF; border-color: #7C3AED; color: #4C1D95; }
+    .n-pay { background: #FEF3C7; border-color: #D97706; border-width: 2px; color: #78350F; }
+    .n-verify { background: #FFF7ED; border-color: #EA580C; color: #7C2D12; }
+    .n-risk { background: #FEE2E2; border-color: #DC2626; border-width: 2px; border-style: dashed; color: #7F1D1D; }
+    .n-done { background: #DCFCE7; border-color: #16A34A; border-width: 2px; color: #14532D; }
+    .n-done-pill { background: #16A34A; border-color: #15803D; color: #FFFFFF; border-radius: 999px; padding: 8px 12px; }
+    .n-post { background: #F1F5F9; border-color: #64748B; color: #0F172A; }
+
+    .hot-badge {
+      position: absolute;
+      top: -8px;
+      right: 8px;
+      background: #DC2626;
+      color: #FFFFFF;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .arrow-down {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 14px;
+      color: #475569;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+      margin: -3px 0;
+    }
+    .arrow-down .lbl {
+      font-size: 9.2px;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      padding: 1px 6px;
+      border-radius: 999px;
+      color: #334155;
+      margin-left: 4px;
+    }
+
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .branch-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .branch-lbl {
+      font-size: 9.5px;
+      font-weight: 800;
+      text-align: center;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .bl-blue { background: #DBEAFE; color: #1E40AF; }
+    .bl-green { background: #D1FAE5; color: #065F46; }
+    .bl-orange { background: #FFEDD5; color: #9A3412; }
+
+    .branch-note {
+      font-size: 9.3px;
+      line-height: 1.3;
+      color: #991B1B;
+      background: #FEF2F2;
+      border: 1px dashed #FCA5A5;
+      border-radius: 7px;
+      padding: 4px 6px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .spacer { flex: 1; }
+
+    .note-box {
+      margin-top: auto;
+      background: #FEF9C3;
+      border: 1.5px solid #CA8A04;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 10px;
+      line-height: 1.38;
+      color: #713F12;
+      flex-shrink: 0;
+    }
+    .note-box .note-title {
+      display: block;
+      font-size: 10.3px;
+      font-weight: 800;
+      margin-bottom: 2px;
+      color: #854D0E;
+    }
+    .note-box strong {
+      font-weight: 800;
+      color: #713F12;
+    }
+
+    .loop-tag {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #B45309;
+      background: #FFFBEB;
+      border: 1px dashed #F59E0B;
+      border-radius: 8px;
+      padding: 4px 8px;
+      text-align: center;
+    }
+
+    .flow-pill {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid;
+      white-space: nowrap;
+    }
+    .fp-red { background: #FEF2F2; border-color: #FCA5A5; color: #991B1B; }
+    .fp-gray { background: #F1F5F9; border-color: #94A3B8; color: #334155; }
+
+    /* Bottom summary strip */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .sum-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-top: 3px solid #CA8A04;
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .sum-card.red { border-top-color: #DC2626; }
+    .sum-card.green { border-top-color: #059669; }
+    .sum-card h3 {
+      font-size: 10.6px;
+      font-weight: 800;
+      color: #0F172A;
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .num-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #0F172A;
+      color: #FFFFFF;
+      font-size: 9.5px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .sum-card.red .num-dot { background: #DC2626; }
+    .sum-card.green .num-dot { background: #059669; }
+    .sum-card p {
+      font-size: 9.8px;
+      line-height: 1.34;
+      color: #475569;
+    }
+
+    .footer-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 9.5px;
+      color: #64748B;
+      padding: 0 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-left">
+        <h1>Sơ đồ Customer Journey Map — Luồng Mua eSIM (Tammi)</h1>
+        <p>Chỉ bán eSIM (100% Trực tuyến) · Giữ số 30 phút &amp; giới hạn lượt giữ chống tool · Nhánh Bản thân / Cho con &amp; Khiếu nại hoàn tiền</p>
+      </div>
+      <div class="stats">
+        <div class="stat-pill"><strong>8 Step</strong><span>Toàn hành trình</span></div>
+        <div class="stat-pill"><strong>92 log</strong><span>97 dòng kể cả nhóm</span></div>
+        <div class="stat-pill accent"><strong>Chỉ eSIM</strong><span>Không giao hàng</span></div>
+        <div class="stat-pill"><strong>30 phút</strong><span>Giới hạn 3 lượt giữ</span></div>
+      </div>
+    </header>
+
+    <!-- LEGEND -->
+    <div class="legend">
+      <span style="color:#0F172A; font-weight:800;">CHÚ THÍCH:</span>
+      <span class="lg-item"><span class="swatch sw-start"></span>Điểm vào</span>
+      <span class="lg-item"><span class="swatch sw-select"></span>Chọn SIM / Số / Gói</span>
+      <span class="lg-item"><span class="swatch sw-kid"></span>Mua cho con (6–15t)</span>
+      <span class="lg-item"><span class="swatch sw-order"></span>Thông tin đơn hàng</span>
+      <span class="lg-item"><span class="swatch sw-pay"></span>Thanh toán</span>
+      <span class="lg-item"><span class="swatch sw-risk"></span>Vùng rủi ro / dễ đứt gãy</span>
+      <span class="lg-item"><span class="swatch sw-done"></span>Đấu nối &amp; Hoàn tất</span>
+      <span class="lg-item"><span class="swatch sw-post"></span>Hậu mãi / Hoàn tiền</span>
+      <span class="lg-item"><span class="swatch sw-note"></span>Lưu ý quan trọng</span>
+    </div>
+
+    <!-- MAIN 4-COLUMN HORIZONTAL FLOW -->
+    <div class="board">
+      <!-- Cross-column SVG connectors -->
+      <svg class="arrows" viewBox="0 0 1552 700" fill="none">
+        <defs>
+          <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+          </marker>
+          <marker id="arrGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+          </marker>
+          <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+          </marker>
+          <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#16A34A"/>
+          </marker>
+        </defs>
+
+        <!-- Col 1 Step 3 -> Col 2 Step 4 -->
+        <path d="M 408 532 C 430 532, 428 134, 450 134" stroke="#334155" stroke-width="2" marker-end="url(#arrDark)"/>
+
+        <!-- Col 1 Đơn cũ -> Col 3 Step 6 eKYC (clean top corridor y=10) -->
+        <path d="M 408 158 L 424 158 L 424 10 L 814 10 L 814 118 L 828 118" stroke="#64748B" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrGray)"/>
+        <rect x="546" y="0" width="148" height="19" rx="9.5" fill="#F1F5F9" stroke="#94A3B8"/>
+        <text x="620" y="13" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">Tiếp tục đơn cũ → Step 6</text>
+
+        <!-- Col 2 Step 5 Thành công -> Col 3 Step 6 eKYC -->
+        <path d="M 778 332 C 804 332, 800 132, 828 132" stroke="#16A34A" stroke-width="2.2" marker-end="url(#arrGreen)"/>
+        <rect x="765" y="218" width="60" height="18" rx="9" fill="#DCFCE7" stroke="#16A34A"/>
+        <text x="795" y="230.5" text-anchor="middle" font-size="9" font-weight="800" fill="#166534">TT OK</text>
+
+        <!-- Col 2 Step 5 Để sau / Thoát -> Col 4 Step 8 Quản lý đơn (clean bottom corridor y=694) -->
+        <path d="M 778 368 L 799 368 L 799 694 L 1198 694 L 1198 370 L 1218 370" stroke="#D97706" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#arrAmber)"/>
+        <rect x="920" y="683" width="146" height="18" rx="9" fill="#FEF3C7" stroke="#D97706"/>
+        <text x="993" y="695.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#92400E">Để sau / Thoát chưa TT</text>
+
+        <!-- Col 3 Video call Duyệt -> Col 4 Step 7 Đấu nối -->
+        <path d="M 1174 472 C 1200 472, 1196 126, 1218 126" stroke="#16A34A" stroke-width="2.2" marker-end="url(#arrGreen)"/>
+        <rect x="1166" y="294" width="54" height="18" rx="9" fill="#DCFCE7" stroke="#16A34A"/>
+        <text x="1193" y="306.5" text-anchor="middle" font-size="9" font-weight="800" fill="#166534">Duyệt</text>
+      </svg>
+
+      <!-- COLUMN 1 -->
+      <section class="col col-1">
+        <div class="col-head">
+          <span class="col-title">1. Truy cập &amp; Chọn mua</span>
+          <span class="col-badge">3 Step · 30 log · + Chọn đối tượng</span>
+        </div>
+        <div class="col-body">
+          <div class="node n-start">
+            <div class="title">Trang chủ Mua eSIM</div>
+            <div class="sub">Hạn mức 2/3 · Đơn tồn · Chọn số / Chọn gói trước</div>
+          </div>
+          <div class="arrow-down">↓</div>
+          <div class="node n-decision">
+            <div class="title">Có đơn chưa hoàn thiện?</div>
+            <div class="sub">Tiếp tục đơn cũ (đi thẳng Step 6 / TT) · Hủy / Tạo mới</div>
+          </div>
+          <div class="arrow-down">↓ <span class="lbl">Tạo mới / Hủy cũ</span></div>
+          <div class="node n-kid">
+            <div class="title">Check ĐK tài khoản → Mua cho ai?</div>
+            <div class="sub">Bản thân · Con, cháu, người thân (6–15t) <em>(ẩn nếu TK không đủ ĐK)</em></div>
+          </div>
+
+          <div class="split-2">
+            <!-- Bản thân -->
+            <div class="branch-col">
+              <div class="branch-lbl bl-blue">Bản thân (≥16t)</div>
+              <div class="node n-select">
+                <div class="title">Step 1: Check eSIM <span class="step-tag">11 log</span></div>
+                <div class="sub">Chỉ hỗ trợ eSIM<br/>Kiểm tra dòng máy hỗ trợ eSIM</div>
+              </div>
+              <div class="arrow-down">↓</div>
+              <div class="node n-risk">
+                <span class="hot-badge">MAX 3 LƯỢT</span>
+                <div class="title">Step 2: Khóa số <span class="step-tag">10 log</span></div>
+                <div class="sub">Giữ số <strong>30 phút/phiên</strong><br/>Giới hạn lượt giữ chống tool</div>
+              </div>
+            </div>
+
+            <!-- Cho con / người thân -->
+            <div class="branch-col">
+              <div class="branch-lbl bl-green">Con, cháu, người thân (6–15t)</div>
+              <div class="node n-risk">
+                <span class="hot-badge">CHECK ĐK</span>
+                <div class="title">Check ĐK số cho người trẻ?</div>
+                <div class="sub">Không phải số nào cũng mua được cho nhóm 6–15t</div>
+              </div>
+              <div class="arrow-down">↓ <span class="lbl">Đủ ĐK</span></div>
+              <div class="node n-kid">
+                <div class="title">Kho số riêng (eSIM)</div>
+                <div class="sub">Tính chung 3 SIM/CCCD<br/>Giữ 30p · Max 3 lượt giữ</div>
+              </div>
+              <div class="branch-note">Không đủ ĐK → gợi ý số khác hoặc đổi sang bản thân</div>
+            </div>
+          </div>
+
+          <div class="arrow-down">↓</div>
+          <div class="node n-select">
+            <div class="title">Step 3: Bắt buộc chọn gói cước <span class="step-tag">9 log</span></div>
+            <div class="sub">Bỏ mua lẻ SIM · Đại trà (30 / 90 / 180 ngày) · Nhóm 6–15t: gói KID an toàn</div>
+          </div>
+
+          <div class="note-box">
+            <span class="note-title">⚠️ Lưu ý vùng ① (Điều kiện TK, Chỉ eSIM &amp; Bắt buộc gói):</span>
+            Chỉ mở nhánh <strong>con, cháu, người thân (6–15t)</strong> nếu tài khoản đủ ĐK (không đủ thì ẩn). Bắt buộc mua kèm gói cước; giữ số <strong>30 phút</strong> &amp; giới hạn <strong>3 lượt giữ</strong>.
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMN 2 -->
+      <section class="col col-2">
+        <div class="col-head">
+          <span class="col-title">2. Đặt đơn &amp; Thanh toán</span>
+          <span class="col-badge">2 Step · 22 bước log</span>
+        </div>
+        <div class="col-body">
+          <div class="node n-order">
+            <div class="title">Step 4: Thông tin đơn eSIM <span class="step-tag">17 log</span></div>
+            <div class="sub">
+              <strong>100% Trực tuyến</strong> (bỏ địa chỉ giao hàng &amp; tại cửa hàng) · Nhập Email nhận mã QR eSIM<br/>
+              <strong>Nhánh 6–15t (con/cháu/người thân):</strong> người giám hộ đứng tên + quan hệ &amp; năm sinh
+            </div>
+          </div>
+          <div class="arrow-down">↓</div>
+          <div class="node n-risk">
+            <span class="hot-badge">ĐIỂM CHẶN</span>
+            <div class="title">Kiểm tra giới hạn thuê bao</div>
+            <div class="sub">Mỗi CCCD tối đa <strong>3 SIM</strong> · kiểm tra số đơn chưa hoàn thiện &amp; điều kiện tạo đơn</div>
+          </div>
+          <div class="arrow-down">↓ <span class="lbl">Tạo đơn thành công</span></div>
+          <div class="node n-pay">
+            <div class="title">Step 5: Thanh toán đơn <span class="step-tag">5 log</span></div>
+            <div class="sub">
+              Chuyển cổng thanh toán: Tài khoản gốc / Ví / Ngân hàng / QR<br/>
+              Xử lý callback kết quả, mã lỗi hoặc bấm <em>"Để sau"</em>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:6px; justify-content:center; margin-top:4px;">
+            <span class="flow-pill fp-red">Lỗi cổng → Thử lại</span>
+            <span class="flow-pill fp-gray">Để sau → Step 8</span>
+          </div>
+
+          <div class="spacer"></div>
+          <div class="note-box">
+            <span class="note-title">⚠️ Lưu ý vùng ② (Tạo đơn &amp; Cổng thanh toán):</span>
+            • Khách đã đi qua 3 bước nhưng đến Step 4 mới bị chặn <strong>3 SIM/CCCD</strong> → nên check sớm khi đã đăng nhập.<br/>
+            • Nút <em>Thanh toán</em> bị khóa (disabled) mà không highlight rõ trường còn thiếu.<br/>
+            • Tách rõ trạng thái <code>pending_timeout</code> khi thoát cổng trước callback.
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMN 3 -->
+      <section class="col col-3">
+        <div class="col-head">
+          <span class="col-title">3. Hoàn thiện &amp; Xác thực</span>
+          <span class="col-badge">1 Step · 31 log · NÓNG NHẤT</span>
+        </div>
+        <div class="col-body">
+          <div class="node n-risk">
+            <span class="hot-badge">DROP-OFF CAO</span>
+            <div class="title">Step 6: Xác thực eKYC <span class="step-tag">31 log</span></div>
+            <div class="sub">
+              Vào từ App / SMS / Cửa hàng · Chọn <strong>NFC / VNeID / AI khuôn mặt</strong><br/>
+              Chụp CCCD + Liveness · <strong>Cho con: CCCD bố/mẹ</strong>
+            </div>
+          </div>
+          <div class="arrow-down">↓</div>
+          <div class="node n-risk">
+            <div class="title">Đối soát CSDL quốc gia về dân cư</div>
+            <div class="sub">Số giấy tờ · Họ tên · Ngày sinh · Khuôn mặt &amp; kiểm tra điều kiện KH</div>
+          </div>
+
+          <div class="split-2">
+            <div class="branch-col">
+              <div class="branch-lbl bl-green">Cho con (6–15t)</div>
+              <div class="node n-kid">
+                <div class="title">Người giám hộ</div>
+                <div class="sub">Nhập thông tin &amp; tải giấy chứng minh quan hệ</div>
+              </div>
+            </div>
+            <div class="branch-col">
+              <div class="branch-lbl bl-orange">Bản thân (≥16t)</div>
+              <div class="node n-verify" style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+                <div class="title">Luồng chuẩn</div>
+                <div class="sub">Đi thẳng bước hồ sơ &amp; ký điện tử</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="arrow-down">↓</div>
+          <div class="node n-verify">
+            <div class="title">Hồ sơ, đồng ý dữ liệu, ký ĐT &amp; OTP</div>
+            <div class="sub">Xem hồ sơ · Ký xác nhận điện tử · Xác thực OTP</div>
+          </div>
+          <div class="arrow-down">↓ <span class="lbl">AI bắt buộc · NFC/VNeID theo cấu hình</span></div>
+          <div class="node n-risk">
+            <span class="hot-badge">NGHẼN CALL</span>
+            <div class="title">Video call xác thực (Stringee / VTS)</div>
+            <div class="sub">Vào hàng chờ → Kết nối → Duyệt / Từ chối / Rớt gọi</div>
+          </div>
+          <div class="loop-tag">↻ Rớt cuộc gọi: gửi nhắc Push / SMS (cần log mở link quay lại)</div>
+
+          <div class="note-box">
+            <span class="note-title">⚠️ Lưu ý vùng ③ (eKYC &amp; Video call — 31 bước):</span>
+            Điểm đứt gãy lớn nhất toàn hành trình: ảnh CCCD mờ/lóa/thiếu góc, máy thiếu NFC, VNeID từ chối/timeout, lệch dữ liệu dân cư &amp; chờ hàng đợi Stringee/VTS lâu.
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMN 4 -->
+      <section class="col col-4">
+        <div class="col-head">
+          <span class="col-title">4. Nhận eSIM &amp; Hậu mãi</span>
+          <span class="col-badge">2 Step · 9 log + Khiếu nại</span>
+        </div>
+        <div class="col-body">
+          <div class="node n-done">
+            <div class="title">Step 7: Đấu nối eSIM <span class="step-tag">5 log</span></div>
+            <div class="sub">Hệ thống đấu nối &amp; cấp mã QR eSIM trực tuyến</div>
+          </div>
+          <div class="arrow-down">↓</div>
+          <div class="node n-done">
+            <div class="title">Nhận QR &amp; Kích hoạt eSIM</div>
+            <div class="sub">
+              Hiển thị QR trên App / SMS / Email<br/>
+              Hướng dẫn &amp; video cài đặt theo iOS / Android
+            </div>
+          </div>
+          <div class="arrow-down">↓</div>
+          <div class="node n-done-pill">
+            <div class="title">Hoàn tất &amp; Đánh giá hài lòng</div>
+          </div>
+
+          <div style="border-top: 1.5px dashed #94A3B8; margin: 10px 0 7px; position: relative; text-align:center;">
+            <span style="position:relative; top:-8px; background:#F4FDF7; padding:0 8px; font-size:9.3px; font-weight:700; color:#475569;">Lỗi đấu nối / KH hủy đơn / Để sau</span>
+          </div>
+
+          <div class="node n-post">
+            <div class="title">Step 8: Quản lý đơn sau tạo <span class="step-tag">4 log</span></div>
+            <div class="sub">
+              Tra cứu đơn · Hủy đơn → <strong>Hoàn tiền tự động</strong>
+            </div>
+          </div>
+          <div class="arrow-down">↓ <span class="lbl">Hoàn lỗi / Quá SLA</span></div>
+          <div class="node n-risk">
+            <span class="hot-badge">KHIẾU NẠI</span>
+            <div class="title">Khiếu nại hoàn tiền</div>
+            <div class="sub">Chọn đơn &amp; lý do → Tạo ticket đối soát CSKH (SLA 24h)</div>
+          </div>
+
+          <div class="note-box">
+            <span class="note-title">⚠️ Lưu ý vùng ④ (Hậu mãi, Khiếu nại &amp; PII):</span>
+            • Cho phép KH gửi <strong>Khiếu nại hoàn tiền</strong> ngay trên app khi đấu nối lỗi/quá SLA hoàn tự động.<br/>
+            • Bổ sung hash/mask <strong>SĐT đăng nhập</strong> (bước 1.1) trước khi đẩy analytics.
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- BOTTOM 5 KEY ATTENTION ZONES -->
+    <section class="summary-strip">
+      <div class="sum-card green">
+        <h3><span class="num-dot">1</span>Điều kiện TK &amp; Con/cháu (6–15t)</h3>
+        <p>Check điều kiện tài khoản trước — không đủ ĐK thì <strong>ẩn chức năng</strong>. Mở rộng cho con, cháu, người thân (6–15t), tính chung tối đa 3 SIM/CCCD &amp; bắt buộc mua gói.</p>
+      </div>
+      <div class="sum-card red">
+        <h3><span class="num-dot">2</span>Giữ số 30p &amp; Chống tool</h3>
+        <p>Tăng TTL giữ số lên <strong>30 phút/phiên</strong>, đồng thời <strong>giới hạn tối đa 3 lượt giữ số</strong> để ngăn kẻ xấu dùng tool ôm số không cho người khác mua.</p>
+      </div>
+      <div class="sum-card red">
+        <h3><span class="num-dot">3</span>Chặn 3 SIM/CCCD &amp; Thanh toán</h3>
+        <p>Hiển thị hạn mức 3 SIM/CCCD ngay Trang chủ; chỉ nhập Email nhận QR (gọn form); cứu đơn <em>"Để sau"</em> &amp; log rõ <code>pending_timeout</code>.</p>
+      </div>
+      <div class="sum-card red">
+        <h3><span class="num-dot">4</span>eKYC &amp; Video call (31 bước)</h3>
+        <p>Khu vực rơi rụng nặng nhất: hướng dẫn chống lóa CCCD, vị trí quét NFC theo máy, hiển thị thời gian chờ Stringee/VTS, đặt lịch gọi lại &amp; log mở link nhắc.</p>
+      </div>
+      <div class="sum-card">
+        <h3><span class="num-dot">5</span>Khiếu nại hoàn tiền &amp; PII</h3>
+        <p>Bổ sung luồng <strong>Khiếu nại hoàn tiền</strong> (tạo ticket đối soát CSKH trong 24h) khi đấu nối lỗi/quá SLA hoàn tự động; mask SĐT đăng nhập ở đầu luồng.</p>
+      </div>
+    </section>
+
+    <div class="footer-line">
+      <span>Nguồn: Thiết kế Tracking Log hành trình khách hàng trên Tammi (Mục 1: Luồng Mua SIM, Trang 1–7) &amp; prototype sim-package-prototype.html</span>
+      <span>Bố cục chuẩn 1 trang ngang · CX Tracking Journey Audit</span>
+    </div>
+  </div>
+</body>
+</html>
